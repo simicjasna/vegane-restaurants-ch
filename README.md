@@ -1,4 +1,4 @@
-# Density of Vegan Restaurants in Swiss Municipalities
+# Density of Vegan Restaurants in Swiss Political Municipalities
 
 <img src="docs/title-image.png" alt="Map of Switzerland with vegan restaurants and a close-up of a municipality" width="80%">
 
@@ -13,6 +13,7 @@ Project in the module **Data Analytics** (Bachelor Business Information Technolo
 - [Introduction](#introduction)
     - [Background and Problem Statement](#background-and-problem-statement)
     - [Goal and Research Question](#goal-and-research-question)
+    - [Expected Results](#expected-results)
 - [Project Management](#project-management)
     - [Iterative Process Model](#iterative-process-model)
     - [Git Structure](#git-structure)
@@ -51,18 +52,21 @@ This knowledge is useful for several groups:
 
 ## Goal and Research Question
 
-We want to investigate where the vegan offering in Switzerland is largest and which characteristics of a municipality explain this. For this purpose, we calculate the **density of vegan restaurants** (number per 1,000 inhabitants) for each municipality. A municipality is a political municipality according to the BFS municipality directory. We then examine which municipality characteristics are related to this density and compare groups of municipalities (e.g. urban and rural municipalities).
+We want to investigate where the vegan offering in Switzerland is largest and which characteristics of a political municipality explain this. For this purpose, we calculate the **density of vegan restaurants** (number per 1,000 inhabitants) for each municipality. A municipality is a political municipality according to the BFS municipality directory, including cities such as Zurich or Lucerne. We then investigate which municipality characteristics are related to this density and compare groups of municipalities (e.g. urban and rural municipalities).
 
 > [!IMPORTANT]
-> **Research question:** Which characteristics of a municipality (e.g. age structure, income, share of students) explain the density of vegan restaurants (number per 1,000 inhabitants) in Switzerland?
+> **Research question:** Which characteristics of a political municipality (e.g. age structure, income, share of students) explain the density of vegan restaurants (number per 1,000 inhabitants) in Switzerland?
 
-**Expected results**
+## Expected Results
 
-The following assumptions are made before the analysis and concern the characteristics we expect first. The characteristics named are examples; we also examine further municipality characteristics from the BFS data (e.g. municipality type, language region or population size). Which characteristics we finally use is documented in the chapter [Data Preparation and Integration](#data-preparation-and-integration). Whether the assumptions are confirmed is shown in the chapter [Results and Discussion](#results-and-discussion).
+The following hypotheses are formulated before the analysis. The characteristics named are examples; we also examine further municipality characteristics from the BFS data (e.g. municipality type, language region or population size). Which characteristics we finally use is documented in the chapter [Data Preparation and Integration](#data-preparation-and-integration). Whether the hypotheses are confirmed is shown in the chapter [Results and Discussion](#results-and-discussion).
 
-- Municipalities with more young people and students have a higher density, because these groups ask for vegan offerings more often.
-- Municipalities with higher income have a higher density, because higher purchasing power makes specialized offerings more feasible.
-- Urban municipalities have a higher density on average than rural ones, because a larger customer base can support niche offerings.
+- **H1: More young adults and students lead to a higher density.** Reason: these groups ask for vegan food more often. Test: positive coefficient (share aged 20 to 29).
+- **H2: Higher income leads to a higher density.** Reason: more purchasing power makes specialized offerings more feasible. Test: positive coefficient (taxable income).
+- **H3: Urban municipalities have a higher density than rural ones.** Reason: a larger customer base can support niche offerings. Test: ANOVA urban vs. rural, p < 0.05.
+- **H4: Tourism explains small resort outliers.** Reason: outliers in the pre-analysis (e.g. Bettmeralp), because tourists also eat out there. Test: positive coefficient (overnight stays).
+
+Overall, we expect urbanity, age structure and tourism to explain most of the differences, while income matters less.
 
 # Project Management
 
