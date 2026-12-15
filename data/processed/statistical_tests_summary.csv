@@ -1,0 +1,8 @@
+hypothesis,test,statistic,p_value
+H1,Spearman: share 20-29 vs. density,0.178,1.81e-16
+H2,Spearman: income vs. density,-0.006,0.794
+H3,ANOVA: density by urban-rural type,3.36,0.035
+H3,Kruskal-Wallis: density by urban-rural type,160.55,1.37e-35
+H3,Chi²: has restaurant x urban-rural type,170.4,9.90e-38
+H4,Spearman: overnight stays vs. density,0.421,2.27e-91
+control,Chi²: has restaurant x language region (without Romansh),11.8,0.003

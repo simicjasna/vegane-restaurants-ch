@@ -204,7 +204,35 @@ Every step is logged with the number of records before and after (file [`integra
 
 ## Exploratory Data Analysis
 
-> Description of the non-graphical and graphical EDA: key figures, distributions, missing values, relationships between the variables and the most important plots. Every figure is labeled and given a source.
+The EDA is in [Notebook 04](notebooks/04_eda_and_statistical_tests.ipynb). The data is read from SQLite with an SQL query.
+
+### Non-graphical EDA
+
+| Variable | Mean | Median | Max | Share of zeros | Skewness |
+| :----- | ----: | ----: | ----: | ----: | ----: |
+| Vegan restaurants per 1,000 inhabitants | 0.030 | 0 | 8.0 | 92.5 % | 20.6 |
+| Number of vegan restaurants | 0.34 | 0 | 190 | 92.5 % | 33.9 |
+| Share aged 20-29 (%) | 10.0 | 10.0 | 27.1 | 0 % | 0.4 |
+| Taxable income per taxpayer (CHF) | 61,033 | 58,492 | 226,671 | 0 % | 2.9 |
+| Hotel overnight stays per inhabitant | 2.5 | 0 | 278.8 | 91.2 % | 10.2 |
+
+- **No missing values** in the variables used (only `district_nr` is missing for cantons without districts and is not used).
+- **Strong concentration:** only 158 of 2,110 municipalities (7.5 %) have at least one vegan restaurant. The 10 municipalities with the most restaurants account for 60.8 % of all 712 restaurants (Zurich alone: 190).
+- **Small-number effect:** the highest densities are found in very small municipalities with one or two restaurants (e.g. Soubey with 125 inhabitants and 1 restaurant, Bettmeralp with 483 inhabitants and 2 restaurants). Among municipalities with at least 2,000 inhabitants, tourist resorts lead (Flims, Grindelwald, Zermatt).
+- **Two views of the groups:** the *pooled* density (all restaurants of a group / all inhabitants) is highest in urban municipalities (0.110 vs. 0.036 rural and 0.012 intermediate). The *mean* density of the municipalities is highest in rural municipalities (0.048), because a few small resorts have very high values.
+
+### Graphical EDA
+
+| Figure | Content |
+| :----- | :----- |
+| <img src="figures/eda_target_distribution.png" width="600"> | Distribution of the target variable: 1,952 municipalities have no restaurant; among the others the density is roughly log-normal. |
+| <img src="figures/eda_feature_distributions.png" width="600"> | Distributions of the explanatory variables. Income, population density and overnight stays are right-skewed. |
+| <img src="figures/eda_density_by_type.png" width="600"> | Urban municipalities have the highest pooled density and much more often at least one restaurant (20.6 % vs. 2.3 % and 4.7 %). |
+| <img src="figures/eda_relationships.png" width="600"> | Municipalities with a restaurant: the density rises clearly with overnight stays (H4), no clear trend for income (H2). |
+| <img src="figures/eda_correlation_matrix.png" width="400"> | Spearman correlation matrix: population density and log population are strongly correlated (multicollinearity, relevant for the models). |
+
+> [!NOTE]
+> **Limitation H4:** Bettmeralp and Riederalp, the outliers that led to H4, are **not** among the 185 municipalities published in the hotel statistics (mainly holiday apartments). Their overnight stays are therefore 0 in our data, which underestimates the tourism effect.
 
 ## Modeling and Evaluation
 
@@ -224,11 +252,47 @@ The additional requirements make extra points possible. For each additional requ
 
 ## Geographic Data
 
-> Description of which geographic data was integrated and how it was visualized (e.g. map of the density per municipality).
+- **Integrated geodata:** municipality boundaries of swisstopo (swissBOUNDARIES3D 2026, LV95) and the coordinates of the restaurants from OpenStreetMap (WGS84).
+- **Spatial join:** each restaurant point is assigned to the municipality polygon that contains it (`geopandas.sjoin`, predicate `within`), see [Notebook 02](notebooks/02_municipalities_and_assignment.ipynb). Result: 712 of 712 restaurants assigned, 0 outside Switzerland or in lakes.
+- **Visualization:** point map of the restaurants and choropleth maps of the density and of the explanatory variables ([Notebook 04](notebooks/04_eda_and_statistical_tests.ipynb), section 3.6).
+
+<img src="figures/eda_maps.png" alt="Maps of density, urban-rural type, share aged 20-29 and income" width="900">
 
 ## Statistical Tests (Chi-Square, ANOVA, Correlation)
 
-> Description of the test used (chi-square test, ANOVA or correlation analysis), the question behind it and the result. Every test must include a p-value.
+All three types of tests are used, each with a p-value (α = 0.05), see [Notebook 04](notebooks/04_eda_and_statistical_tests.ipynb), section 4. The results are also saved in [`statistical_tests_summary.csv`](data/processed/statistical_tests_summary.csv).
+
+**Spearman correlation (H1, H2, H4).** Rank correlation because all variables are skewed.
+
+| Feature | Hypothesis | ρ (all 2,110 municipalities) | p-value | ρ (158 with restaurant) | p-value |
+| :----- | :----- | ----: | ----: | ----: | ----: |
+| Share aged 20-29 | H1 | 0.178 | < 0.001 | -0.257 | 0.001 |
+| Taxable income per taxpayer | H2 | -0.006 | 0.794 | -0.028 | 0.727 |
+| Hotel overnight stays per inhabitant | H4 | 0.421 | < 0.001 | 0.086 | 0.282 |
+| Inhabitants per km² | control | 0.178 | < 0.001 | -0.552 | < 0.001 |
+
+**ANOVA (H3): density by urban-rural type.** H0: equal mean density in urban, intermediate and rural municipalities.
+
+| Test | Statistic | p-value |
+| :----- | ----: | ----: |
+| ANOVA (F test) | F = 3.36 | 0.035 |
+| Welch ANOVA (unequal variances) | F = 4.76 | 0.009 |
+| Kruskal-Wallis (rank-based) | H = 160.6 | < 0.001 |
+| Levene (equal variances) | W = 12.74 | < 0.001 |
+| Shapiro-Wilk (normal residuals) | W = 0.12 | < 0.001 |
+
+The assumptions of the classic ANOVA (normality, equal variances) are clearly violated, therefore the robust Welch ANOVA and the Kruskal-Wallis test are reported as well; both are significant. The effect size is very small (η² = 0.003). The Tukey post-hoc test only finds a difference between rural and intermediate municipalities (p = 0.027).
+
+**Chi-square test: "has at least one vegan restaurant".**
+
+| Variables | χ² | df | p-value | Cramér's V |
+| :----- | ----: | ----: | ----: | ----: |
+| Urban-rural type × has restaurant | 170.4 | 2 | < 0.001 | 0.284 |
+| Language region × has restaurant (without Romansh*) | 11.8 | 2 | 0.003 | 0.075 |
+
+\* The Romansh group (15 municipalities, none with a restaurant) has an expected frequency below 5 and is excluded, as the test requires.
+
+**First interpretation (bivariate).** Whether a municipality has a vegan offering at all depends clearly on its type: 20.6 % of the urban, but only 2.3 % of the intermediate and 4.7 % of the rural municipalities have one (medium effect). The density itself, however, is highest in small rural resorts, so the mean density does not follow the urban-rural order. Income shows no relationship (H2 not supported so far), overnight stays show the strongest correlation (H4). Because the variables are related to each other, these results are checked in multivariate models (Notebook 05).
 
 ## k-Means Clustering
 

@@ -13,7 +13,7 @@ Status: `open` / `in progress` / `done`
 | M2 | Own data collection via web API/scraping (no ready-made main dataset) | OpenStreetMap via the Overpass API | `notebooks/01_vegan_restaurants_overpass.ipynb`, `data/raw/vegan_restaurants_ch_raw.json` (712 records, retrieved 12.11.2026) | done |
 | M3 | At least two sources, integration step documented (keys, joins, inconsistencies, records lost/gained) | OSM restaurants + swisstopo boundaries + BFS (typology, STATPOP, HESTA) + ESTV income; mergers harmonized with the BFS correspondence table; records before/after logged | `notebooks/02_municipalities_and_assignment.ipynb`, `notebooks/03_municipality_features.ipynb`, `data/processed/integration_log.csv` (steps 1-12), README chapter "Data Preparation and Integration" | done (after running Notebook 03) |
 | M4 | SQLite database with SQL queries from Python | Tables `restaurants`, `municipalities`, joined view | `data/processed/vegan_project.db`, SQL join in Notebook 02, section 5 | in progress |
-| M5 | Extensive non-graphical and graphical EDA | Key figures, distributions, missing values, correlations, maps | - | open |
+| M5 | Extensive non-graphical and graphical EDA | Key figures, distributions, missing values, correlations, maps | `notebooks/04_eda_and_statistical_tests.ipynb` (sections 2 and 3), `figures/eda_*.png`, README chapter "Exploratory Data Analysis" | done |
 | M6 | Regression or classification, research question beyond pure prediction | Regression on the density per 1,000 inhabitants; comparison of urban and rural | - | open |
 | M7 | Model evaluation with suitable metrics | R², adjusted R², RMSE, residual analysis, train/test or cross-validation | - | open |
 | M8 | Correct interpretation of results and metrics | Written interpretation per model, limitations (completeness of OSM, proxy for students) | - | open |
@@ -26,8 +26,8 @@ Status: `open` / `in progress` / `done`
 |---|---|---|---|---|
 | B1 | Creativity (beyond lectures and exercises) | Count models (Poisson / negative binomial with log population as offset) alongside OLS; separate analysis of "purely vegan" and "with vegan options"; comparison of urban and rural | - | open |
 | B2 | PostgreSQL (or similar, not SQLite) with joins and aggregations from Python | Load the same tables into PostgreSQL (Docker, see course material), joins and aggregations via Python | - | open |
-| B3 | Geodata integrated and visualized | Spatial join of restaurants to municipalities, choropleth map of the density, point map | Notebook 02 (spatial join, maps), `figures/map_density_overview.png` | in progress |
-| B4 | Chi-square test, ANOVA or correlation (each with p-value) | ANOVA: density by municipality type; chi-square: municipality type x "has vegan restaurants"; Spearman correlation: density against features | - | open |
+| B3 | Geodata integrated and visualized | Spatial join of restaurants to municipalities, choropleth map of the density, point map | Notebook 02 (spatial join), Notebook 04 section 3.6, `figures/map_density_overview.png`, `figures/eda_maps.png`, README chapter "Geographic Data" | done |
+| B4 | Chi-square test, ANOVA or correlation (each with p-value) | ANOVA: density by municipality type; chi-square: municipality type x "has vegan restaurants"; Spearman correlation: density against features | Notebook 04 section 4, `data/processed/statistical_tests_summary.csv`, README chapter "Statistical Tests" | done |
 | B5 | k-means in addition to regression/classification | Group municipalities by socioeconomic features, compare density per cluster, choose k via silhouette score | - | open |
 | B6 | Code in a public GitHub repository, URL in the presentation | https://github.com/simicjasna/vegane-restaurants-ch | Repository | done |
 
