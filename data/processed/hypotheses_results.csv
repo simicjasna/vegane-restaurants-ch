@@ -1,0 +1,5 @@
+hypothesis,statement,variable,unit,IRR,p_value,result
+H1,More young adults -> higher density,share_20_29,IRR per +1 percentage point,1.193,5.39e-05,supported
+H2,Higher income -> higher density,log_income,IRR per +1 log unit,1.067,0.874,not supported (p >= 0.05)
+H3,Urban > rural,type: urban (vs. rural),IRR urban vs. rural,1.587,0.041,supported
+H4,Tourism explains outliers,log_overnight,IRR per +1 log unit,1.796,1.20e-25,supported
