@@ -270,6 +270,7 @@ SQL queries from Python:
 - **Notebook 02, section 5:** `JOIN` of `restaurants` and `municipalities` and count per municipality.
 - **Notebook 03:** creates the view `municipality_summary` with `GROUP BY` and `SUM`.
 - **Notebooks 04 and 05:** load the analysis data with `SELECT ... FROM municipalities`; Notebook 05 checks the clusters with a `JOIN` of `municipality_clusters` and `municipalities` and an aggregation per cluster.
+- **Notebook 07:** `JOIN` of `restaurants` and `municipalities`, to analyze every restaurant with the characteristics of its municipality (purely vegan vs. with vegan options).
 
 In addition, the same data is loaded into a PostgreSQL database (chapter [PostgreSQL Database](#postgresql-database)).
 
@@ -307,7 +308,7 @@ The EDA is in [Notebook 04](notebooks/04_eda_and_statistical_tests.ipynb). The d
 
 ## Modeling and Evaluation
 
-The models are in [Notebook 05](notebooks/05_models_and_clustering.ipynb).
+The models are in [Notebook 05](notebooks/05_models_and_clustering.ipynb); the robustness checks and the analysis of the purely vegan restaurants are in [Notebook 07](notebooks/07_robustness_and_vegan_only.ipynb).
 
 ### Target, explanatory variables and models
 
@@ -459,7 +460,7 @@ Results: [`postgres_density_by_canton.csv`](data/processed/postgres_density_by_c
 
 ## Statistical Tests (Chi-Square, ANOVA, Correlation)
 
-All three types of tests are used, each with a p-value (α = 0.05), see [Notebook 04](notebooks/04_eda_and_statistical_tests.ipynb), section 4. The results are also saved in [`statistical_tests_summary.csv`](data/processed/statistical_tests_summary.csv).
+All three types of tests are used, each with a p-value (α = 0.05), see [Notebook 04](notebooks/04_eda_and_statistical_tests.ipynb), section 4. The results are also saved in [`statistical_tests_summary.csv`](data/processed/statistical_tests_summary.csv). In addition, [Notebook 07](notebooks/07_robustness_and_vegan_only.ipynb) uses Fisher's exact test (purely vegan restaurants by urban/not urban, p = 0.11), because the expected frequencies are too small for a chi-square test.
 
 **Spearman correlation (H1, H2, H4).** Rank correlation because all variables are skewed.
 
@@ -606,6 +607,8 @@ All code, data and documentation are in the public repository **https://github.c
 | 15.12.2026 | Notebook 04 (EDA, tests) | Correct choice of robust tests (Welch, Kruskal-Wallis) | Levene with median gave a misleading result; the chi-square test by language region violated the minimum expected frequency and had to be adapted (Romansh excluded) |
 | 15.12.2026 | Notebook 05 (models, k-means) | Count models, evaluation and effect plots | The negative binomial model did not converge with default settings (absurd values); fixed with start values from the Poisson model |
 | 15.12.2026 | Notebook 06 (PostgreSQL) | Working solution without Docker (`pgserver`) | The first suggestion (Docker) was not possible on our laptops; `pgserver` only runs with Python 3.12, so a second environment was needed |
+| 15.12.2026 | Notebook 07 (robustness checks, purely vegan restaurants) | Six model specifications and a separate analysis of the purely vegan restaurants in one notebook | The first interpretation texts were written before the code had run and were partly wrong (H2 "never significant", Fisher test "significant"); after running, both had to be corrected, and H3 was downgraded to "partly supported". The log-scale axis labels of the first plot were unreadable |
+| 15.12.2026 | Title animation, animated process model, Scrum plan (Excel) | Visuals generated from our real data; plan with backlog and burndown | The first Scrum plan did not match the commit history (items in the wrong sprint) and contained roles we do not have; we corrected both |
 | 15.12.2026 | Git workflow | Commands for branches, commits and conflict resolution | Merge conflict in the checklist and a locked database file during a branch switch; the AI could not see our local state, so we had to send the outputs |
 
 ## Advantages
@@ -682,3 +685,10 @@ The title animation at the top of this README is generated from our data: each g
 | BFS STAT-TAB, STATPOP (`px-x-0102010000_101`) | Population aged 20 to 29 | https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101 |
 | ESTV, direct federal tax, natural persons, municipalities | Taxable income (tax year 2022) | https://www.estv.admin.ch/de/statistiken-natuerliche-personen-gemeinden-1983-bis-heute |
 | BFS STAT-TAB, HESTA (`px-x-1003020000_201`) | Hotel overnight stays | https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-1003020000_201 |
+| Overpass API | Query interface for OpenStreetMap | https://wiki.openstreetmap.org/wiki/Overpass_API |
+| statsmodels | OLS, Poisson, negative binomial and logistic regression, ANOVA | https://www.statsmodels.org |
+| scikit-learn | Train/test split, cross-validation, k-means, silhouette score | https://scikit-learn.org |
+| SciPy | Spearman correlation, chi-square, Kruskal-Wallis and Fisher tests | https://scipy.org |
+| GeoPandas | Spatial join and maps | https://geopandas.org |
+| PostgreSQL and pgserver | PostgreSQL 16 database without installation | https://www.postgresql.org, https://github.com/orm011/pgserver |
+| Claude (Anthropic) | AI support, see chapter [Use of AI](#use-of-ai) | https://claude.ai |
