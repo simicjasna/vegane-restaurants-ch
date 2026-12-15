@@ -12,7 +12,7 @@ Status: `open` / `in progress` / `done`
 | M1 | Data analytics project with module contents | Whole project | - | open |
 | M2 | Own data collection via web API/scraping (no ready-made main dataset) | OpenStreetMap via the Overpass API | `notebooks/01_vegan_restaurants_overpass.ipynb`, `data/raw/vegan_restaurants_ch_raw.json` (712 records, retrieved 12.11.2026) | done |
 | M3 | At least two sources, integration step documented (keys, joins, inconsistencies, records lost/gained) | OSM restaurants + swisstopo boundaries + BFS (typology, STATPOP, HESTA) + ESTV income; mergers harmonized with the BFS correspondence table; records before/after logged | `notebooks/02_municipalities_and_assignment.ipynb`, `notebooks/03_municipality_features.ipynb`, `data/processed/integration_log.csv` (steps 1-12), README chapter "Data Preparation and Integration" | done (after running Notebook 03) |
-| M4 | SQLite database with SQL queries from Python | Tables `restaurants`, `municipalities`, joined view | `data/processed/vegan_project.db`, SQL join in Notebook 02, section 5 | in progress |
+| M4 | SQLite database with SQL queries from Python | Tables `restaurants`, `municipalities`, joined view | `data/processed/vegan_project.db` (tables `restaurants`, `municipalities`, `integration_log`, `municipality_clusters`, view `municipality_summary`), SQL in Notebooks 02, 03, 04 and 05, README chapter "Data Storage" | done |
 | M5 | Extensive non-graphical and graphical EDA | Key figures, distributions, missing values, correlations, maps | `notebooks/04_eda_and_statistical_tests.ipynb` (sections 2 and 3), `figures/eda_*.png`, README chapter "Exploratory Data Analysis" | done |
 | M6 | Regression or classification, research question beyond pure prediction | OLS baseline, Poisson and negative binomial regression with offset; group comparison urban/intermediate/rural and language regions with all other variables held constant | `notebooks/05_models_and_clustering.ipynb` (sections 3 and 5), README chapter "Modeling and Evaluation" | done |
 | M7 | Model evaluation with suitable metrics | R², adjusted R², RMSE, residual analysis, train/test or cross-validation | Notebook 05 section 4: stratified train/test split, RMSE, MAE, R², AIC, McFadden pseudo-R², 5-fold CV, overdispersion test, residuals; `data/processed/model_comparison.csv`, `figures/model_diagnostics.png` | done |
@@ -25,7 +25,7 @@ Status: `open` / `in progress` / `done`
 | No. | Additional criterion | Our plan | Evidence | Status |
 |---|---|---|---|---|
 | B1 | Creativity (beyond lectures and exercises) | Count models (Poisson / negative binomial with log population as offset) alongside OLS; separate analysis of "purely vegan" and "with vegan options"; comparison of urban and rural | Notebook 05 (count models, overdispersion test, effect plots), Notebook 03 (merger harmonization, PxWeb API), README chapter "Creativity of the Implementation" | done |
-| B2 | PostgreSQL (or similar, not SQLite) with joins and aggregations from Python | Load the same tables into PostgreSQL (Docker, see course material), joins and aggregations via Python | - | open |
+| B2 | PostgreSQL (or similar, not SQLite) with joins and aggregations from Python | Load the same tables into PostgreSQL (Docker, see course material), joins and aggregations via Python | `notebooks/06_postgresql_database.ipynb` (PostgreSQL 16 via `pgserver`, foreign keys, 6 queries with JOIN, GROUP BY, FILTER, CTE, window function, percentile_cont), `figures/postgres_density_by_canton.png`, README chapter "PostgreSQL Database" | done |
 | B3 | Geodata integrated and visualized | Spatial join of restaurants to municipalities, choropleth map of the density, point map | Notebook 02 (spatial join), Notebook 04 section 3.6, `figures/map_density_overview.png`, `figures/eda_maps.png`, README chapter "Geographic Data" | done |
 | B4 | Chi-square test, ANOVA or correlation (each with p-value) | ANOVA: density by municipality type; chi-square: municipality type x "has vegan restaurants"; Spearman correlation: density against features | Notebook 04 section 4, `data/processed/statistical_tests_summary.csv`, README chapter "Statistical Tests" | done |
 | B5 | k-means in addition to regression/classification | Group municipalities by socioeconomic features, compare density per cluster, choose k via silhouette score | Notebook 05 section 6, `figures/kmeans_*.png`, `data/processed/municipality_clusters.csv`, README chapter "k-Means Clustering" | done |
@@ -55,8 +55,8 @@ Deadline: 10 January 2027, 23:59 (Moodle says "11 January 2026" in one place, wh
 - [x] Obtained explanatory variables via code/API (Notebook 03): share aged 20-29 (STATPOP), taxable income (ESTV), urban/rural typology and language region (BFS), hotel overnight stays (HESTA)
 - [x] Documented sources in the README (name, link, access, variables); retrieval date is printed in Notebook 03
 - [ ] Print retrieval date and OSM data status (`osm3s`) in Notebook 01
-- [ ] EDA (distributions, relationships, maps) and models (regression, count models, k-means, ANOVA, chi-square, correlation)
-- [ ] Set up the PostgreSQL variant (Docker)
+- [x] EDA (distributions, relationships, maps) and models (regression, count models, k-means, ANOVA, chi-square, correlation)
+- [x] Set up the PostgreSQL variant (`pgserver` instead of Docker, Notebook 06)
 - [ ] Slides for the concept presentation (slides 5 to 8 with real numbers from `integration_log.csv` and the map)
 
 ## Notes for the README Chapter "Use of AI"
