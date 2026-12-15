@@ -17,6 +17,7 @@ Project in the module **Data Analytics** (Bachelor Business Information Technolo
     - [Expected Results](#expected-results)
 - [Project Management](#project-management)
     - [Iterative Process Model](#iterative-process-model)
+    - [Scrum Planning](#scrum-planning)
     - [Git Structure](#git-structure)
 - [Minimum Requirements](#minimum-requirements)
     - [Data Collection](#data-collection)
@@ -34,8 +35,12 @@ Project in the module **Data Analytics** (Bachelor Business Information Technolo
 - [Results and Discussion](#results-and-discussion)
 - [Conclusions](#conclusions)
 - [Use of AI](#use-of-ai)
+- [Submission](#submission)
+    - [Deliverables](#deliverables)
+    - [Key Questions for the Video](#key-questions-for-the-video)
 - [Appendix](#appendix)
     - [Presentations](#presentations)
+    - [Project Plan](#project-plan)
     - [References](#references)
 
 # Introduction
@@ -76,7 +81,7 @@ Overall, we expect urbanity, age structure and tourism to explain most of the di
 
 We work as a team of three following an iterative process model that covers the whole collaboration. Work packages are distributed per category and implemented in the corresponding branch. After the team discussion, a new iteration begins.
 
-<img src="docs/iterative-process-model-da.png" alt="Iterative process model of the project" width="1000">
+<img src="docs/process-model.gif" alt="Animated iterative process model: the eight steps are highlighted one after the other" width="800">
 
 | Step | Description |
 | :----- | :----- |
@@ -88,6 +93,21 @@ We work as a team of three following an iterative process model that covers the 
 | **6. Decision** | The team decides whether the branch is merged or reworked. |
 | **7. Merge into main** | The reviewed branch is merged into `main`. |
 | **8. Discuss status in the team** | Short meeting about the current status and the next tasks. Then the next iteration begins. |
+
+## Scrum Planning
+
+Each iteration of the process model is a **sprint of two weeks** in the sense of Scrum. The work is kept in a product backlog; each item is estimated in **story points** (Fibonacci scale 1, 2, 3, 5, 8, 13) and linked to the grading criterion it serves. Sprint planning corresponds to steps 1 to 3, the sprint review to steps 5 to 7 and the retrospective to step 8.
+
+The complete plan with backlog, sprint overview and burndown chart is in the Excel file [`project_plan_scrum.xlsx`](docs/project_plan_scrum.xlsx).
+
+| Sprint | Period | Sprint goal | Story points | Status |
+| :----- | :----- | :----- | ----: | :----- |
+| S0 | 20.10.-02.11.2026 | Project idea, research question, repository and README structure | 5 | done |
+| S1 | 03.11.-16.11.2026 | Restaurants via Overpass API, municipalities, spatial join, SQLite | 15 | done |
+| S2 | 17.11.-01.12.2026 | Concept presentation (01.12.2026) | 8 | done |
+| S3 | 02.12.-15.12.2026 | Features (BFS, ESTV), EDA and tests, models, k-means, PostgreSQL | 46 | done |
+| S4 | 16.12.-29.12.2026 | README results and AI chapter, final presentation with appendix of evidence | 19 | in progress |
+| S5 | 30.12.2026-10.01.2027 | Video recording, materials ZIP, submission on Moodle | 8 | open |
 
 ## Git Structure
 
@@ -574,6 +594,36 @@ All code, data and documentation are in the public repository **https://github.c
 
 AI made the project faster and allowed methods we would not have tried alone. It did not replace our own work: data checks, testing, decisions on methods and the interpretation were done by us.
 
+# Submission
+
+## Deliverables
+
+Submission on Moodle by **one person** of the group, with the group number in the file name. Deadline: **10 January 2027, 23:59**.
+
+| Deliverable | Content | Status |
+| :----- | :----- | :----- |
+| `presentation_group_31.pdf` | Title and full names, introduction, materials and methods, results and discussion, conclusions, reflection on AI, GitHub URL, appendix "What we did to earn the points" | open |
+| `video_recording_group_31.mp4` | 15 minutes (3 students × 5 minutes), spoken freely, based on the PDF, including the reflection on AI | open |
+| `materials_group_31.zip` | Data and Jupyter notebooks of this repository | open |
+| Concept presentation (PDF) | [presentation_group_31_concept.pdf](docs/presentation/presentation_group_31_concept.pdf), presented on 01.12.2026 | done |
+
+**Grading of the video (max. 7 points):** structure, topic presentation, content, free speech, quality of the slides, reflection on AI and time keeping. Code is only shown where it helps to understand a method or result.
+
+## Key Questions for the Video
+
+The grading focuses on whether we can explain and justify our data, methods and results ourselves. Every group member should be able to answer these questions without notes.
+
+| Question | Short answer |
+| :----- | :----- |
+| **Why a negative binomial regression instead of OLS?** | The target is a count with 92.5 % zeros. OLS assumes a continuous, normally distributed target and predicted negative densities for 74 municipalities; adjusted R² was only 0.007. A count model with `log(population)` as offset models the rate per inhabitant directly. The negative binomial model also allows overdispersion (variance larger than the mean); the Poisson model was overdispersed (dispersion 1.98, LR test p < 0.001), so its standard errors would be too small. |
+| **What does IRR 1.19 mean?** | IRR = incidence rate ratio = `exp(coefficient)`. One percentage point more inhabitants aged 20 to 29 goes together with a 19 % higher density of vegan restaurants, with all other variables held constant. An IRR below 1 means a lower density (French-speaking 0.45 = 55 % lower than German-speaking). |
+| **Why did rural municipalities first seem to have the highest density?** | The mean of the municipality densities is driven by a few small tourist resorts (e.g. Zermatt, Grindelwald, Flims): one restaurant in a small municipality already gives a high density. Once tourism is held constant in the model, urban municipalities have a 59 % higher density than rural ones. |
+| Why does Poisson have a lower RMSE but we still interpret the negative binomial model? | The RMSE is dominated by a few large cities (Zurich: 190 restaurants). For explanation, correct standard errors and p-values matter more; the negative binomial model has the lower AIC and fits the many zeros better. |
+| Why pooled density instead of the mean density per group? | Pooled density (sum of restaurants / sum of population) weights each municipality by its size. The plain mean gives very small municipalities too much weight. |
+| How did you handle municipal mergers? | With the official BFS correspondence table, the counts of old municipalities were summed first, and the shares were calculated afterwards. |
+| How was k chosen in k-means? | With the silhouette score (highest value for k = 4 among k = 3 to 8), checked with the elbow plot. |
+| What are the main limitations? | OpenStreetMap is incomplete (probably more in rural areas), the share aged 20 to 29 is only a proxy for students, the density counts only residents, and the results show associations, not causes. |
+
 # Appendix
 
 ## Presentations
@@ -583,6 +633,12 @@ AI made the project faster and allowed methods we would not have tried alone. It
 | Project concept (background, research question, data, methods, hypotheses, limitations) | 01.12.2026 | [presentation_group_31_concept.pdf](docs/presentation/presentation_group_31_concept.pdf) |
 
 The title animation at the top of this README is generated from our data: each green dot marks real restaurant locations (OpenStreetMap), and its size grows with the number of restaurants nearby.
+
+## Project Plan
+
+| File | Content |
+| :----- | :----- |
+| [project_plan_scrum.xlsx](docs/project_plan_scrum.xlsx) | Scrum roles, sprint overview, product backlog with story points and grading criteria, burndown chart |
 
 ## References
 
