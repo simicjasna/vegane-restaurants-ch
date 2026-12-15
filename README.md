@@ -162,10 +162,41 @@ This chapter records the technical foundation of our investigation. It follows t
 
 ## Data Preparation and Integration
 
-The following two data sources are used:
+The unit of analysis is the **political municipality** (status 1 January 2026, 2,110 municipalities). All sources are joined via the **BFS municipality number** (`bfs_number`). The following sources are combined:
 
-1. **OpenStreetMap** via the Overpass API (self-collected data)
-2. **BFS municipality data** (Federal Statistical Office)
+| Source | Content | Access | Notebook |
+| :----- | :----- | :----- | :----- |
+| OpenStreetMap (Overpass API) | Vegan restaurants with coordinates (712 records) | API, own collection | [01](notebooks/01_vegan_restaurants_overpass.ipynb) |
+| swisstopo, swissBOUNDARIES3D 2026 | Municipality boundaries, area and population | Download (GDB) | [02](notebooks/02_municipalities_and_assignment.ipynb) |
+| BFS, official commune register | Municipality directory, correspondence table for mergers, municipality typology, language region | REST API (CSV) | [02](notebooks/02_municipalities_and_assignment.ipynb), [03](notebooks/03_municipality_features.ipynb) |
+| BFS STAT-TAB, STATPOP (`px-x-0102010000_101`) | Permanent resident population in total and aged 20 to 29 | PxWeb API (JSON) | [03](notebooks/03_municipality_features.ipynb) |
+| ESTV, direct federal tax, natural persons, municipalities (tax year 2022) | Number of taxpayers and taxable income | Download (XLSX) | [03](notebooks/03_municipality_features.ipynb) |
+| BFS STAT-TAB, HESTA (`px-x-1003020000_201`) | Hotel overnight stays in 185 municipalities | PxWeb API (JSON) | [03](notebooks/03_municipality_features.ipynb) |
+
+### Integration steps
+
+1. **Restaurants to municipalities (spatial join).** The restaurant points are converted from WGS84 to LV95 and assigned to the municipality polygon that contains them (`within`). Place names from OSM are not used because they are missing for more than a third of the entries.
+2. **Municipality set.** The BFS numbers of the boundary file are compared with the BFS municipality directory (0 differences).
+3. **Municipal mergers.** The statistics refer to earlier years (STATPOP: latest year, ESTV: 2022, HESTA: latest complete year), when some of today's municipalities still existed as several smaller ones. With the official BFS correspondence table (old number → number on 1.1.2026), the **counts** of the old municipalities (persons, taxpayers, income, overnight stays) are summed up first, and only then are shares and averages calculated. This avoids averaging percentages.
+4. **Left joins on the municipality table.** All features are joined to the 2,110 municipalities with left joins. A check ensures that the number of municipalities does not change.
+5. **Missing values** are not imputed. They are counted in the integration log, and the models use complete cases.
+
+Every step is logged with the number of records before and after (file [`integration_log.csv`](data/processed/integration_log.csv), also table `integration_log` in SQLite).
+
+### Variables per municipality
+
+| Variable | Description | Hypothesis |
+| :----- | :----- | :----- |
+| `n_restaurants`, `density_per_1000` | Number of vegan restaurants and restaurants per 1,000 inhabitants (target variable) | |
+| `share_20_29` | Share of the permanent resident population aged 20 to 29, in % (proxy for young adults and students) | H1 |
+| `income_per_taxpayer` | Taxable income per taxpayer in CHF (direct federal tax 2022) | H2 |
+| `urban_rural`, `municipality_type_9` | Urban-rural typology (urban, intermediate, rural) and municipality typology with 9 categories (BFS) | H3 |
+| `overnight_stays_per_inh`, `hotel_data_published` | Hotel overnight stays per inhabitant; flag whether the BFS publishes the municipality (185 municipalities, the others are set to 0) | H4 |
+| `language_region`, `pop_density_km2`, `log_population` | Control variables | |
+| `has_restaurant` | 1 if the municipality has at least one vegan restaurant (for the chi-square test) | |
+
+> [!NOTE]
+> The hotel statistics are only published for 185 municipalities for data protection reasons. For all other municipalities the value 0 means "few or no hotel overnight stays", not exactly 0. Holiday apartments and other forms of accommodation are not included.
 
 ## Data Storage
 
@@ -228,3 +259,7 @@ The additional requirements make extra points possible. For each additional requ
 | OpenStreetMap (Overpass API) | Vegan restaurants | https://www.openstreetmap.org |
 | Federal Statistical Office (BFS) | Municipality data, municipality directory | https://www.bfs.admin.ch |
 | swisstopo (swissBOUNDARIES3D) | Municipality boundaries and population | https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d |
+| BFS, official commune register (REST API) | Municipality typology, language region, correspondence table for mergers | https://www.agvchapp.bfs.admin.ch |
+| BFS STAT-TAB, STATPOP (`px-x-0102010000_101`) | Population aged 20 to 29 | https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101 |
+| ESTV, direct federal tax, natural persons, municipalities | Taxable income (tax year 2022) | https://www.estv.admin.ch/de/statistiken-natuerliche-personen-gemeinden-1983-bis-heute |
+| BFS STAT-TAB, HESTA (`px-x-1003020000_201`) | Hotel overnight stays | https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-1003020000_201 |
