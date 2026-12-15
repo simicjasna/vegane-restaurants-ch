@@ -1,0 +1,2111 @@
+bfs_number,name,cluster,cluster_label
+131,Adliswil,1,"suburban, high income"
+3714,Rheinwald,3,"rural, touristic"
+5722,Grens,1,"suburban, high income"
+6730,Val Terbi,2,rural
+4123,Windisch,0,"suburban, young"
+6719,Pleigne,2,rural
+1707,Risch,1,"suburban, high income"
+4183,Zeihen,1,"suburban, high income"
+5692,Vucherens,1,"suburban, high income"
+5413,Roche (VD),0,"suburban, young"
+2583,Schönenwerd,0,"suburban, young"
+5816,Corcelles-près-Payerne,0,"suburban, young"
+4141,Reinach (AG),0,"suburban, young"
+5821,Missy,2,rural
+2293,Düdingen,0,"suburban, young"
+5792,Montpreveyres,0,"suburban, young"
+1213,Schattdorf,1,"suburban, high income"
+4571,Gachnang,0,"suburban, young"
+5828,Treytorrens (Payerne),2,rural
+5708,Chavannes-des-Bois,1,"suburban, high income"
+4421,Horn,1,"suburban, high income"
+602,Arni (BE),2,rural
+2143,Morlon,0,"suburban, young"
+5437,Saubraz,0,"suburban, young"
+4801,Berlingen,1,"suburban, high income"
+616,Münsingen,1,"suburban, high income"
+3572,Falera,2,rural
+2140,Marsens,0,"suburban, young"
+5486,L'Isle,2,rural
+4791,Wuppenau,2,rural
+424,Wynigen,2,rural
+4306,Fisibach,0,"suburban, young"
+2307,Tentlingen,0,"suburban, young"
+249,Unterengstringen,1,"suburban, high income"
+553,Wiggiswil,0,"suburban, young"
+6253,Crans-Montana,3,"rural, touristic"
+1065,Root,0,"suburban, young"
+4209,Seon,0,"suburban, young"
+62,Kloten,3,"rural, touristic"
+3513,Lantsch/Lenz,2,rural
+4193,Brunegg,1,"suburban, high income"
+2861,Sissach,0,"suburban, young"
+4191,Ammerswil,1,"suburban, high income"
+6754,Le Noirmont,2,rural
+5714,Crassier,1,"suburban, high income"
+6810,La Baroche,2,rural
+6630,Meyrin,3,"rural, touristic"
+4120,Veltheim (AG),0,"suburban, young"
+5930,Suscévaz,0,"suburban, young"
+4305,Endingen,0,"suburban, young"
+1366,Morschach,3,"rural, touristic"
+4006,Gränichen,0,"suburban, young"
+5582,Cheseaux-sur-Lausanne,0,"suburban, young"
+437,Mont-Tramelan,2,rural
+2843,Buckten,1,"suburban, high income"
+743,Nidau,0,"suburban, young"
+4284,Staffelbach,0,"suburban, young"
+2546,Grenchen,0,"suburban, young"
+2555,Rüttenen,1,"suburban, high income"
+5193,Magliaso,0,"suburban, young"
+3342,Eschenbach (SG),0,"suburban, young"
+230,Winterthur,0,"suburban, young"
+5512,Bercher,0,"suburban, young"
+2335,Saint-Martin (FR),2,rural
+4656,Güttingen,2,rural
+3312,Benken (SG),0,"suburban, young"
+5855,Dully,1,"suburban, high income"
+5604,Forel (Lavaux),2,rural
+2890,Liedertswil,2,rural
+5396,Terre di Pedemonte,0,"suburban, young"
+667,Laupen,1,"suburban, high income"
+2131,Echarlens,0,"suburban, young"
+5148,Bedano,0,"suburban, young"
+2615,Erschwil,2,rural
+2087,Mézières (FR),0,"suburban, young"
+2939,Schaffhausen,0,"suburban, young"
+3295,Quarten,3,"rural, touristic"
+1507,Hergiswil (NW),1,"suburban, high income"
+663,Frauenkappelen,1,"suburban, high income"
+3311,Amden,3,"rural, touristic"
+4164,Gansingen,2,rural
+5493,Orny,0,"suburban, young"
+4031,Künten,1,"suburban, high income"
+4138,Leutwil,2,rural
+991,Walliswil bei Wangen,2,rural
+5745,Baulmes,0,"suburban, young"
+6266,Sion,0,"suburban, young"
+4681,Langrickenbach,0,"suburban, young"
+2407,Oensingen,0,"suburban, young"
+2894,Titterten,2,rural
+4079,Unterlunkhofen,1,"suburban, high income"
+2301,Rechthalten,2,rural
+2511,Aeschi (SO),1,"suburban, high income"
+6408,Cortaillod,0,"suburban, young"
+4255,Mumpf,0,"suburban, young"
+4231,Dietwil,0,"suburban, young"
+2545,Flumenthal,0,"suburban, young"
+3851,Davos,3,"rural, touristic"
+392,Pieterlen,0,"suburban, young"
+4008,Küttigen,1,"suburban, high income"
+2284,Mont-Vully,1,"suburban, high income"
+4826,Mammern,1,"suburban, high income"
+5653,Vufflens-le-Château,1,"suburban, high income"
+5649,Tolochenaz,0,"suburban, young"
+5324,Avegno Gordevio,2,rural
+4723,Braunau,0,"suburban, young"
+6151,Champéry,3,"rural, touristic"
+5048,Acquarossa,2,rural
+1033,Inwil,1,"suburban, high income"
+6607,Bernex,0,"suburban, young"
+5711,Commugny,1,"suburban, high income"
+298,Wiesendangen,1,"suburban, high income"
+5939,Yvonand,2,rural
+22,Benken (ZH),1,"suburban, high income"
+6451,Cornaux,0,"suburban, young"
+4007,Hirschthal,1,"suburban, high income"
+5520,Essertines-sur-Yverdon,0,"suburban, young"
+4238,Rottenschwil,0,"suburban, young"
+5473,Boussens,1,"suburban, high income"
+2963,Ramsen,2,rural
+5861,Rolle,1,"suburban, high income"
+4105,Mandach,1,"suburban, high income"
+1201,Altdorf (UR),0,"suburban, young"
+6118,Gampel-Bratsch,2,rural
+5529,Oulens-sous-Echallens,1,"suburban, high income"
+4169,Kaisten,1,"suburban, high income"
+908,Trub,2,rural
+936,Pohlern,2,rural
+117,Hinwil,0,"suburban, young"
+6192,Blatten,2,rural
+590,Ringgenberg (BE),0,"suburban, young"
+113,Dürnten,0,"suburban, young"
+5540,Montilliez,0,"suburban, young"
+2516,Deitingen,0,"suburban, young"
+2763,Arlesheim,1,"suburban, high income"
+6004,Eggerberg,2,rural
+4319,Siglistorf,2,rural
+6605,Bardonnex,1,"suburban, high income"
+2543,Bettlach,1,"suburban, high income"
+6702,Boécourt,0,"suburban, young"
+6434,Le Cerneux-Péquignot,2,rural
+6154,Port-Valais,0,"suburban, young"
+5665,Chavannes-sur-Moudon,2,rural
+619,Oberdiessbach,0,"suburban, young"
+1037,Rain,1,"suburban, high income"
+100,Stadel,0,"suburban, young"
+4221,Abtwil,0,"suburban, young"
+2920,Thayngen,1,"suburban, high income"
+5050,Serravalle,2,rural
+5073,Giornico,2,rural
+3237,Thal,0,"suburban, young"
+344,Ursenbach,2,rural
+5747,Bofflens,2,rural
+5435,Saint-Livres,0,"suburban, young"
+2917,Lohn (SH),1,"suburban, high income"
+322,Auswil,2,rural
+5932,Ursins,2,rural
+221,Hettlingen,1,"suburban, high income"
+3396,Neckertal,2,rural
+3987,Trun,2,rural
+1086,Grosswangen,0,"suburban, young"
+2402,Härkingen,1,"suburban, high income"
+3401,Degersheim,0,"suburban, young"
+3871,Klosters,3,"rural, touristic"
+3025,Trogen,1,"suburban, high income"
+955,Lützelflüh,0,"suburban, young"
+608,Grosshöchstetten,0,"suburban, young"
+5912,Démoret,2,rural
+3033,Lutzenberg,1,"suburban, high income"
+3216,Rorschacherberg,0,"suburban, young"
+4076,Sarmenstorf,0,"suburban, young"
+5759,Premier,2,rural
+1211,Isenthal,2,rural
+6,Kappel am Albis,1,"suburban, high income"
+5561,Grandson,0,"suburban, young"
+5464,Vully-les-Lacs,2,rural
+4121,Villigen,1,"suburban, high income"
+4314,Mellikon,2,rural
+5890,Vevey,0,"suburban, young"
+1703,Hünenberg,1,"suburban, high income"
+3252,Eichberg,0,"suburban, young"
+1361,Alpthal,0,"suburban, young"
+1362,Arth,0,"suburban, young"
+1051,Adligenswil,1,"suburban, high income"
+2793,Zwingen,0,"suburban, young"
+211,Altikon,2,rural
+4041,Stetten (AG),0,"suburban, young"
+2884,Diegten,1,"suburban, high income"
+388,Leuzigen,2,rural
+748,Schwadernau,2,rural
+6052,Bellwald,2,rural
+717,Valbirse,0,"suburban, young"
+6117,Guttet-Feschel,2,rural
+580,Hofstetten bei Brienz,2,rural
+533,Bätterkinden,1,"suburban, high income"
+5712,Coppet,1,"suburban, high income"
+5250,Chiasso,0,"suburban, young"
+5487,Lussery-Villars,2,rural
+4446,Sommeri,0,"suburban, young"
+53,Bülach,0,"suburban, young"
+592,Schwanden bei Brienz,2,rural
+5858,Luins,1,"suburban, high income"
+5257,Morbio Inferiore,0,"suburban, young"
+5424,Berolle,2,rural
+2160,Vuadens,0,"suburban, young"
+5198,Melide,0,"suburban, young"
+5535,Saint-Barthélemy (VD),0,"suburban, young"
+6140,Saillon,0,"suburban, young"
+5049,Blenio,2,rural
+5422,Aubonne,0,"suburban, young"
+5411,Ormont-Dessus,3,"rural, touristic"
+5063,Bedretto,1,"suburban, high income"
+579,Habkern,2,rural
+4846,Raperswilen,2,rural
+4049,Ehrendingen,1,"suburban, high income"
+723,La Neuveville,0,"suburban, young"
+927,Heiligenschwendi,2,rural
+6422,Les Planchettes,2,rural
+5636,Etoy,0,"suburban, young"
+5756,Montcherand,1,"suburban, high income"
+4021,Baden,0,"suburban, young"
+3947,Zizers,0,"suburban, young"
+4271,Aarburg,0,"suburban, young"
+4281,Reitnau,0,"suburban, young"
+2177,Chénens,0,"suburban, young"
+607,Freimettigen,2,rural
+228,Turbenthal,0,"suburban, young"
+932,Horrenbach-Buchen,2,rural
+3276,Wartau,0,"suburban, young"
+1501,Beckenried,3,"rural, touristic"
+3443,Gossau (SG),0,"suburban, young"
+5472,Bournens,0,"suburban, young"
+557,Zuzwil (BE),1,"suburban, high income"
+3444,Waldkirch,2,rural
+907,Signau,2,rural
+404,Burgdorf,0,"suburban, young"
+5552,Bullet,3,"rural, touristic"
+4646,Ermatingen,1,"suburban, high income"
+942,Thun,0,"suburban, young"
+614,Linden,2,rural
+56,Embrach,0,"suburban, young"
+4185,Böztal,2,rural
+709,Seehof,2,rural
+6627,Laconnex,1,"suburban, high income"
+5515,Bretigny-sur-Morrens,0,"suburban, young"
+450,Péry-La Heutte,2,rural
+5254,Mendrisio,0,"suburban, young"
+4616,Uesslingen-Buch,2,rural
+6152,Collombey-Muraz,0,"suburban, young"
+4172,Münchwilen (AG),0,"suburban, young"
+5072,Faido,2,rural
+2428,Mümliswil-Ramiswil,2,rural
+6131,Bovernier,2,rural
+5401,Aigle,0,"suburban, young"
+6287,Randa,2,rural
+6781,Coeuve,2,rural
+387,Lengnau (BE),0,"suburban, young"
+5758,La Praz,2,rural
+6133,Fully,0,"suburban, young"
+5634,Echichens,1,"suburban, high income"
+4864,Steckborn,1,"suburban, high income"
+4416,Hefenhofen,2,rural
+2113,Vuisternens-devant-Romont,0,"suburban, young"
+2525,Kriegstetten,1,"suburban, high income"
+214,Dägerlen,0,"suburban, young"
+5650,Vaux-sur-Morges,0,"suburban, young"
+4287,Vordemwald,1,"suburban, high income"
+3340,Rapperswil-Jona,1,"suburban, high income"
+2502,Wisen (SO),1,"suburban, high income"
+5884,Corsier-sur-Vevey,0,"suburban, young"
+4136,Holziken,0,"suburban, young"
+2503,Erlinsbach (SO),1,"suburban, high income"
+5726,La Rippe,1,"suburban, high income"
+572,Bönigen,2,rural
+5680,Ogens,2,rural
+3831,Cama,2,rural
+91,Niederweningen,1,"suburban, high income"
+3217,Steinach,0,"suburban, young"
+6504,La Côte-aux-Fées,2,rural
+112,Bubikon,1,"suburban, high income"
+940,Teuffenthal (BE),2,rural
+5731,Le Vaud,1,"suburban, high income"
+2773,Reinach (BL),1,"suburban, high income"
+6635,Presinge,0,"suburban, young"
+2581,Olten,0,"suburban, young"
+1214,Seedorf (UR),2,rural
+4286,Uerkheim,0,"suburban, young"
+28,Flaach,1,"suburban, high income"
+3024,Teufen (AR),1,"suburban, high income"
+4691,Münsterlingen,1,"suburban, high income"
+358,Stettlen,1,"suburban, high income"
+5908,Chêne-Pâquier,1,"suburban, high income"
+6193,Bürchen,2,rural
+5841,Château-d'Oex,3,"rural, touristic"
+6729,Haute-Sorne,0,"suburban, young"
+4186,Herznach-Ueken,0,"suburban, young"
+5729,Tannay,1,"suburban, high income"
+69,Wallisellen,0,"suburban, young"
+6220,Vérossaz,2,rural
+2849,Itingen,1,"suburban, high income"
+1402,Engelberg,3,"rural, touristic"
+622,Oppligen,0,"suburban, young"
+5628,Chigny,1,"suburban, high income"
+5905,Champvent,0,"suburban, young"
+3823,Soazza,2,rural
+3360,Nesslau,2,rural
+2541,Balm bei Günsberg,2,rural
+956,Rüegsau,2,rural
+2491,Hauenstein-Ifenthal,2,rural
+2124,Broc,0,"suburban, young"
+6191,Ausserberg,2,rural
+3423,Niederhelfenschwil,1,"suburban, high income"
+2961,Buch (SH),2,rural
+4545,Diessenhofen,0,"suburban, young"
+6603,Avully,0,"suburban, young"
+339,Rohrbachgraben,2,rural
+954,Huttwil,0,"suburban, young"
+4,Hausen am Albis,1,"suburban, high income"
+4210,Staufen,1,"suburban, high income"
+2850,Känerkinden,0,"suburban, young"
+2474,Gempen,1,"suburban, high income"
+5817,Grandcour,2,rural
+746,Safnern,1,"suburban, high income"
+5761,Romainmôtier-Envy,2,rural
+98,Schleinikon,0,"suburban, young"
+3542,Albula/Alvra,2,rural
+40,Trüllikon,2,rural
+6212,Dorénaz,0,"suburban, young"
+2183,Corminboeuf,1,"suburban, high income"
+4651,Gottlieben,1,"suburban, high income"
+4181,Wittnau,0,"suburban, young"
+310,Rapperswil (BE),1,"suburban, high income"
+4701,Wäldi,2,rural
+3023,Speicher,1,"suburban, high income"
+1202,Andermatt,3,"rural, touristic"
+6620,Dardagny,0,"suburban, young"
+6644,Versoix,0,"suburban, young"
+5521,Etagnières,0,"suburban, young"
+406,Hasle bei Burgdorf,0,"suburban, young"
+5210,Paradiso,3,"rural, touristic"
+225,Rickenbach (ZH),1,"suburban, high income"
+4262,Wegenstetten,2,rural
+738,Jens,2,rural
+4197,Hallwil,0,"suburban, young"
+4911,Bürglen (TG),0,"suburban, young"
+3640,Sils im Domleschg,2,rural
+4234,Merenschwand,0,"suburban, young"
+2513,Biberist,0,"suburban, young"
+1363,Illgau,2,rural
+1032,Hohenrain,2,rural
+3822,Mesocco,2,rural
+6056,Ernen,2,rural
+6618,Confignon,0,"suburban, young"
+4426,Kesswil,1,"suburban, high income"
+5410,Ormont-Dessous,2,rural
+5671,Dompierre (VD),2,rural
+5160,Brusino Arsizio,2,rural
+694,Grandval,2,rural
+713,Tavannes,0,"suburban, young"
+2152,Sâles,0,"suburban, young"
+1705,Neuheim,1,"suburban, high income"
+4010,Oberentfelden,0,"suburban, young"
+4606,Stettfurt,1,"suburban, high income"
+5304,Bosco/Gurin,2,rural
+5061,Airolo,2,rural
+2770,Muttenz,1,"suburban, high income"
+5755,Lignerolle,2,rural
+5763,Valeyres-sous-Rances,1,"suburban, high income"
+93,Oberweningen,1,"suburban, high income"
+5584,Epalinges,0,"suburban, young"
+2620,Meltingen,2,rural
+2175,Belfaux,0,"suburban, young"
+2833,Seltisberg,1,"suburban, high income"
+4125,Schinznach,1,"suburban, high income"
+6034,Orsières,3,"rural, touristic"
+5720,Givrins,1,"suburban, high income"
+2197,Givisiez,0,"suburban, young"
+2783,Burg im Leimental,1,"suburban, high income"
+1349,Wangen (SZ),1,"suburban, high income"
+2823,Bubendorf,1,"suburban, high income"
+119,Seegräben,1,"suburban, high income"
+2549,Kammersrohr,1,"suburban, high income"
+5856,Essertines-sur-Rolle,1,"suburban, high income"
+610,Herbligen,0,"suburban, young"
+6715,Mervelier,2,rural
+4536,Basadingen-Schlattingen,0,"suburban, young"
+6625,Hermance,0,"suburban, young"
+6722,Saulcy,2,rural
+4303,Böttstein,0,"suburban, young"
+182,Wildberg,1,"suburban, high income"
+2971,Hallau,2,rural
+293,Wädenswil,1,"suburban, high income"
+666,Kriechenwil,2,rural
+784,Innertkirchen,3,"rural, touristic"
+6155,Saint-Gingolph,2,rural
+4806,Eschenz,2,rural
+2526,Lohn-Ammannsegg,1,"suburban, high income"
+246,Oetwil an der Limmat,1,"suburban, high income"
+573,Brienz (BE),3,"rural, touristic"
+744,Orpund,0,"suburban, young"
+2186,Cottens (FR),0,"suburban, young"
+2829,Liestal,0,"suburban, young"
+172,Fehraltorf,1,"suburban, high income"
+866,Gerzensee,1,"suburban, high income"
+6299,Zeneggen,2,rural
+5933,Valeyres-sous-Montagny,0,"suburban, young"
+25,Dachsen,1,"suburban, high income"
+5663,Bussy-sur-Moudon,2,rural
+4084,Islisberg,1,"suburban, high income"
+556,Zielebach,2,rural
+4258,Rheinfelden,1,"suburban, high income"
+924,Eriz,2,rural
+5651,Villars-Sainte-Croix,1,"suburban, high income"
+5451,Avenches,0,"suburban, young"
+1370,Rothenthurm,0,"suburban, young"
+5079,Quinto,2,rural
+6008,Ried-Brig,2,rural
+4003,Buchs (AG),0,"suburban, young"
+2125,Bulle,0,"suburban, young"
+1056,Greppen,1,"suburban, high income"
+734,Bühl,1,"suburban, high income"
+1098,Ruswil,0,"suburban, young"
+3442,Gaiserwald,1,"suburban, high income"
+6252,Anniviers,3,"rural, touristic"
+2129,Corbières,2,rural
+6800,Porrentruy,0,"suburban, young"
+3734,Trin,2,rural
+2308,Ueberstorf,2,rural
+6774,Boncourt,2,rural
+5655,Yens,1,"suburban, high income"
+4131,Beinwil am See,1,"suburban, high income"
+323,Bannwil,2,rural
+4236,Muri (AG),0,"suburban, young"
+3338,Schmerikon,0,"suburban, young"
+584,Lauterbrunnen,3,"rural, touristic"
+4022,Bellikon,1,"suburban, high income"
+3272,Gams,2,rural
+2953,Siblingen,2,rural
+4203,Möriken-Wildegg,0,"suburban, young"
+2235,La Sonnaz,0,"suburban, young"
+2893,Reigoldswil,2,rural
+5527,Morrens (VD),1,"suburban, high income"
+4061,Arni (AG),1,"suburban, high income"
+2864,Thürnen,0,"suburban, young"
+5601,Chexbres,1,"suburban, high income"
+3633,Fürstenau,0,"suburban, young"
+6265,Savièse,2,rural
+6101,Agarn,2,rural
+1219,Unterschächen,2,rural
+5935,Villars-Epeney,1,"suburban, high income"
+6238,Grône,2,rural
+2524,Hüniken,1,"suburban, high income"
+3789,Sils im Engadin/Segl,2,rural
+1064,Meierskappel,1,"suburban, high income"
+444,Sonceboz-Sombeval,0,"suburban, young"
+6612,Chêne-Bougeries,1,"suburban, high income"
+2045,Vallon,0,"suburban, young"
+704,Roches (BE),2,rural
+6606,Bellevue,0,"suburban, young"
+683,Champoz,2,rural
+111,Bäretswil,1,"suburban, high income"
+5501,Sullens,1,"suburban, high income"
+5749,Chavornay,0,"suburban, young"
+6613,Chêne-Bourg,0,"suburban, young"
+5852,Bursinel,1,"suburban, high income"
+6142,Trient,2,rural
+3271,Buchs (SG),0,"suburban, young"
+5889,La Tour-de-Peilz,0,"suburban, young"
+3218,Tübach,1,"suburban, high income"
+6293,Stalden (VS),2,rural
+941,Thierachern,1,"suburban, high income"
+442,Romont (BE),2,rural
+355,Köniz,0,"suburban, young"
+3911,Churwalden,2,rural
+5857,Gilly,1,"suburban, high income"
+3551,Brusio,2,rural
+566,Krattigen,2,rural
+3668,Thusis,0,"suburban, young"
+5263,Riva San Vitale,0,"suburban, young"
+497,Lüscherz,2,rural
+3255,Rebstein,0,"suburban, young"
+4100,Hausen (AG),0,"suburban, young"
+6711,Delémont,0,"suburban, young"
+177,Pfäffikon,1,"suburban, high income"
+623,Rubigen,0,"suburban, young"
+5430,Marchissy,2,rural
+3982,Disentis/Mustér,2,rural
+1095,Oberkirch,1,"suburban, high income"
+4093,Birrhard,0,"suburban, young"
+2022,Gletterens,2,rural
+2619,Kleinlützel,2,rural
+5713,Crans (VD),1,"suburban, high income"
+68,Rorbas,0,"suburban, young"
+1140,Reiden,0,"suburban, young"
+5710,Coinsins,1,"suburban, high income"
+6136,Martigny,0,"suburban, young"
+3254,Oberriet (SG),0,"suburban, young"
+4666,Kemmental,2,rural
+1365,Lauerz,2,rural
+5523,Froideville,1,"suburban, high income"
+5562,Mauborget,2,rural
+6054,Binn,2,rural
+6710,Courtételle,0,"suburban, young"
+2461,Schnottwil,1,"suburban, high income"
+4074,Oberwil-Lieli,1,"suburban, high income"
+5125,Ronco sopra Ascona,1,"suburban, high income"
+4683,Lengwil,2,rural
+6204,Steg-Hohtenn,2,rural
+6061,Lax,2,rural
+4046,Wohlenschwil,1,"suburban, high income"
+3201,Häggenschwil,1,"suburban, high income"
+3212,Eggersriet,1,"suburban, high income"
+681,Belprahon,2,rural
+6239,Icogne,2,rural
+102,Weiach,1,"suburban, high income"
+613,Landiswil,2,rural
+407,Heimiswil,2,rural
+5638,Lonay,1,"suburban, high income"
+577,Gsteigwiler,2,rural
+5938,Yverdon-les-Bains,0,"suburban, young"
+6706,Courchapoix,2,rural
+872,Kirchdorf (BE),2,rural
+5744,Ballaigues,0,"suburban, young"
+1146,Wauwil,0,"suburban, young"
+6076,Obergoms,2,rural
+2276,Ried bei Kerzers,0,"suburban, young"
+4145,Teufenthal (AG),0,"suburban, young"
+6110,Leuk,2,rural
+3407,Oberuzwil,0,"suburban, young"
+4161,Eiken,0,"suburban, young"
+691,Crémines,2,rural
+5266,Stabio,0,"suburban, young"
+173,Hittnau,1,"suburban, high income"
+5476,Chevilly,1,"suburban, high income"
+27,Feuerthalen,1,"suburban, high income"
+3235,Rheineck,0,"suburban, young"
+5674,Lovatens,2,rural
+7,Knonau,1,"suburban, high income"
+588,Niederried bei Interlaken,2,rural
+5882,Chardonne,1,"suburban, high income"
+120,Wald (ZH),0,"suburban, young"
+1053,Dierikon,0,"suburban, young"
+2936,Merishausen,2,rural
+1151,Willisau,0,"suburban, young"
+1041,Schongau,2,rural
+2493,Lostorf,1,"suburban, high income"
+960,Wyssachen,2,rural
+4251,Hellikon,2,rural
+5480,Daillens,1,"suburban, high income"
+449,Sauge,2,rural
+6619,Corsier (GE),1,"suburban, high income"
+562,Aeschi bei Spiez,3,"rural, touristic"
+4259,Schupfart,1,"suburban, high income"
+1128,Ettiswil,0,"suburban, young"
+3752,Samnaun,3,"rural, touristic"
+4032,Mägenwil,0,"suburban, young"
+4026,Ennetbaden,1,"suburban, high income"
+5425,Bière,0,"suburban, young"
+1150,Zell (LU),0,"suburban, young"
+1127,Egolzwil,1,"suburban, high income"
+3810,Santa Maria in Calanca,2,rural
+3603,Vals,3,"rural, touristic"
+1094,Nottwil,0,"suburban, young"
+192,Egg,1,"suburban, high income"
+551,Urtenen-Schönbühl,0,"suburban, young"
+324,Bleienbach,2,rural
+2237,Prez,0,"suburban, young"
+2475,Hochwald,1,"suburban, high income"
+2786,Grellingen,0,"suburban, young"
+5632,Denges,0,"suburban, young"
+4881,Amlikon-Bissegg,2,rural
+4461,Amriswil,0,"suburban, young"
+4229,Bünzen,0,"suburban, young"
+6806,Vendlincourt,2,rural
+5633,Echandens,0,"suburban, young"
+3861,Fideris,2,rural
+1203,Attinghausen,2,rural
+441,Renan (BE),2,rural
+1504,Emmetten,3,"rural, touristic"
+4746,Münchwilen (TG),0,"suburban, young"
+6621,Genève,0,"suburban, young"
+155,Männedorf,1,"suburban, high income"
+31,Henggart,1,"suburban, high income"
+6286,Lalden,1,"suburban, high income"
+61,Hüntwangen,1,"suburban, high income"
+6759,Soubey,2,rural
+5001,Arbedo-Castione,0,"suburban, young"
+5566,Provence,2,rural
+5709,Chéserex,1,"suburban, high income"
+3953,Maienfeld,3,"rural, touristic"
+5645,Romanel-sur-Morges,0,"suburban, young"
+2579,Hägendorf,1,"suburban, high income"
+158,Stäfa,1,"suburban, high income"
+5563,Mutrux,2,rural
+3339,Uznach,0,"suburban, young"
+2025,Lully (FR),0,"suburban, young"
+3102,Gonten,3,"rural, touristic"
+2430,Welschenrohr-Gänsbrunnen,2,rural
+5136,Onsernone,2,rural
+4309,Klingnau,0,"suburban, young"
+2768,Ettingen,1,"suburban, high income"
+2477,Metzerlen-Mariastein,1,"suburban, high income"
+2401,Egerkingen,3,"rural, touristic"
+2228,Villars-sur-Glâne,0,"suburban, young"
+4082,Wohlen (AG),0,"suburban, young"
+2882,Bennwil,1,"suburban, high income"
+2406,Oberbuchsiten,0,"suburban, young"
+448,Villeret,0,"suburban, young"
+6011,Zwischbergen,2,rural
+2888,Langenbruck,2,rural
+4253,Magden,1,"suburban, high income"
+5913,Donneloye,0,"suburban, young"
+3762,Scuol,3,"rural, touristic"
+3783,Madulain,2,rural
+5456,Cudrefin,2,rural
+5757,Orbe,0,"suburban, young"
+5607,Puidoux,0,"suburban, young"
+5477,Cossonay,0,"suburban, young"
+2883,Bretzwil,2,rural
+2145,Le Pâquier (FR),0,"suburban, young"
+2206,Marly,0,"suburban, young"
+4821,Hüttwilen,1,"suburban, high income"
+2527,Luterbach,0,"suburban, young"
+2300,Plasselb,2,rural
+5485,Grancy,1,"suburban, high income"
+853,Rüschegg,2,rural
+6294,Staldenried,2,rural
+6616,Collonge-Bellerive,1,"suburban, high income"
+4312,Lengnau (AG),0,"suburban, young"
+5822,Payerne,0,"suburban, young"
+1208,Göschenen,2,rural
+1021,Aesch (LU),1,"suburban, high income"
+2792,Wahlen,0,"suburban, young"
+6609,Cartigny,1,"suburban, high income"
+1344,Lachen,1,"suburban, high income"
+1093,Neuenkirch,0,"suburban, young"
+2972,Oberhallau,2,rural
+3961,Grüsch,2,rural
+1301,Einsiedeln,0,"suburban, young"
+2473,Dornach,1,"suburban, high income"
+5239,Tresa,2,rural
+2517,Derendingen,0,"suburban, young"
+3316,Weesen,0,"suburban, young"
+4067,Fischbach-Göslikon,0,"suburban, young"
+5642,Morges,0,"suburban, young"
+325,Busswil bei Melchnau,2,rural
+4761,Sirnach,0,"suburban, young"
+4228,Boswil,0,"suburban, young"
+5096,Brione sopra Minusio,2,rural
+2544,Feldbrunnen-St. Niklaus,1,"suburban, high income"
+1509,Stans,0,"suburban, young"
+9,Mettmenstetten,1,"suburban, high income"
+5121,Orselina,1,"suburban, high income"
+981,Niederbipp,0,"suburban, young"
+415,Lyssach,0,"suburban, young"
+2915,Dörflingen,1,"suburban, high income"
+880,Rüeggisberg,2,rural
+1010,Escholzmatt-Marbach,2,rural
+6637,Russin,1,"suburban, high income"
+2306,Tafers,0,"suburban, young"
+4252,Kaiseraugst,0,"suburban, young"
+63,Lufingen,1,"suburban, high income"
+2011,Cugy (FR),0,"suburban, young"
+4230,Buttwil,1,"suburban, high income"
+4184,Mettauertal,2,rural
+5798,Ropraz,2,rural
+306,Lyss,0,"suburban, young"
+3402,Flawil,0,"suburban, young"
+2234,La Brillaz,0,"suburban, young"
+1210,Hospental,2,rural
+5904,Chamblon,1,"suburban, high income"
+5669,Curtilles,2,rural
+292,Stammheim,1,"suburban, high income"
+4083,Zufikon,1,"suburban, high income"
+137,Oberrieden,1,"suburban, high income"
+2774,Schönenbuch,1,"suburban, high income"
+4091,Auenstein,1,"suburban, high income"
+423,Willadingen,2,rural
+571,Beatenberg,3,"rural, touristic"
+2196,Fribourg,0,"suburban, young"
+2574,Eppenberg-Wöschnau,0,"suburban, young"
+2130,Crésuz,1,"suburban, high income"
+971,Attiswil,2,rural
+2333,Remaufens,0,"suburban, young"
+5643,Préverenges,0,"suburban, young"
+114,Fischenthal,2,rural
+740,Ligerz,1,"suburban, high income"
+2338,La Verrerie,0,"suburban, young"
+6748,Les Genevez (JU),2,rural
+5237,Alto Malcantone,2,rural
+6104,Ergisch,2,rural
+2421,Aedermannsdorf,2,rural
+4401,Arbon,0,"suburban, young"
+2128,Châtel-sur-Montsalvens,2,rural
+983,Oberbipp,2,rural
+6083,Evolène,3,"rural, touristic"
+4816,Homburg,2,rural
+418,Oberburg,0,"suburban, young"
+901,Eggiwil,2,rural
+176,Lindau,1,"suburban, high income"
+4175,Oeschgen,1,"suburban, high income"
+3313,Kaltbrunn,0,"suburban, young"
+5269,Breggia,2,rural
+6172,Bister,2,rural
+4227,Bettwil,1,"suburban, high income"
+855,Schwarzenburg,2,rural
+783,Hasliberg,3,"rural, touristic"
+995,Wiedlisbach,0,"suburban, young"
+4112,Rüfenach,1,"suburban, high income"
+337,Roggwil (BE),0,"suburban, young"
+4075,Rudolfstetten-Friedlisberg,0,"suburban, young"
+2208,Matran,0,"suburban, young"
+2523,Horriwil,1,"suburban, high income"
+6639,Soral,1,"suburban, high income"
+2514,Bolken,0,"suburban, young"
+353,Bremgarten bei Bern,1,"suburban, high income"
+3881,Conters im Prättigau,2,rural
+495,Gampelen,2,rural
+1708,Steinhausen,1,"suburban, high income"
+4005,Erlinsbach (AG),1,"suburban, high income"
+1511,Wolfenschiessen,2,rural
+2553,Oberdorf (SO),1,"suburban, high income"
+2771,Oberwil (BL),1,"suburban, high income"
+2973,Trasadingen,2,rural
+3713,Ferrera,2,rural
+3790,Silvaplana,1,"suburban, high income"
+3422,Niederbüren,2,rural
+5307,Campo (Vallemaggia),2,rural
+1503,Dallenwil,0,"suburban, young"
+768,Spiez,3,"rural, touristic"
+6724,Soyhières,2,rural
+92,Oberglatt,0,"suburban, young"
+2781,Blauen,1,"suburban, high income"
+877,Niedermuhlern,2,rural
+4776,Tobel-Tägerschen,0,"suburban, young"
+2618,Himmelried,1,"suburban, high income"
+5925,Orzens,2,rural
+1008,Schüpfheim,2,rural
+952,Dürrenroth,2,rural
+2422,Balsthal,0,"suburban, young"
+340,Rütschelen,2,rural
+770,Stocken-Höfen,2,rural
+6135,Leytron,0,"suburban, young"
+5323,Lavizzara,2,rural
+3945,Trimmis,2,rural
+383,Büren an der Aare,0,"suburban, young"
+6021,Ardon,0,"suburban, young"
+902,Langnau im Emmental,0,"suburban, young"
+1102,Sempach,1,"suburban, high income"
+6703,Bourrignon,2,rural
+2831,Pratteln,0,"suburban, young"
+2613,Breitenbach,0,"suburban, young"
+3296,Sargans,0,"suburban, young"
+341,Schwarzhäusern,2,rural
+139,Rüschlikon,1,"suburban, high income"
+4786,Wilen (TG),1,"suburban, high income"
+6240,Lens,0,"suburban, young"
+5189,Lamone,0,"suburban, young"
+4176,Schwaderloch,2,rural
+3215,Rorschach,0,"suburban, young"
+5214,Porza,1,"suburban, high income"
+494,Gals,2,rural
+5186,Grancia,0,"suburban, young"
+4756,Schönholzerswilen,0,"suburban, young"
+5725,Prangins,1,"suburban, high income"
+987,Rumisberg,2,rural
+2336,Semsales,2,rural
+2408,Wolfwil,1,"suburban, high income"
+67,Rafz,1,"suburban, high income"
+928,Heimberg,0,"suburban, young"
+5537,Villars-le-Terroir,0,"suburban, young"
+5409,Ollon,3,"rural, touristic"
+2551,Lommiswil,1,"suburban, high income"
+5192,Lugano,3,"rural, touristic"
+6211,Collonges,2,rural
+2886,Hölstein,1,"suburban, high income"
+4310,Koblenz,0,"suburban, young"
+6058,Fieschertal,2,rural
+5233,Vico Morcote,1,"suburban, high income"
+2424,Herbetswil,2,rural
+3213,Goldach,0,"suburban, young"
+223,Neftenbach,1,"suburban, high income"
+43,Volken,1,"suburban, high income"
+501,Tschugg,1,"suburban, high income"
+6513,Laténa,0,"suburban, young"
+3784,Pontresina,3,"rural, touristic"
+1510,Stansstad,1,"suburban, high income"
+6024,Nendaz,3,"rural, touristic"
+2863,Tenniken,1,"suburban, high income"
+2220,Le Mouret,0,"suburban, young"
+2869,Zunzgen,0,"suburban, young"
+578,Gündlischwand,2,rural
+665,Gurbrü,0,"suburban, young"
+87,Hüttikon,1,"suburban, high income"
+5718,Genolier,1,"suburban, high income"
+6487,Val-de-Ruz,0,"suburban, young"
+35,Marthalen,1,"suburban, high income"
+4047,Würenlingen,0,"suburban, young"
+662,Ferenbalm,2,rural
+3731,Felsberg,1,"suburban, high income"
+4146,Unterkulm,0,"suburban, young"
+5929,Suchy,1,"suburban, high income"
+5919,Mathod,0,"suburban, young"
+360,Wohlen bei Bern,1,"suburban, high income"
+886,Wattenwil,2,rural
+3204,Wittenbach,0,"suburban, young"
+5654,Vullierens,2,rural
+544,Moosseedorf,0,"suburban, young"
+71,Wil (ZH),1,"suburban, high income"
+6809,Haute-Ajoie,2,rural
+6102,Albinen,2,rural
+2901,Gächlingen,2,rural
+687,Corcelles (BE),2,rural
+1322,Freienbach,1,"suburban, high income"
+5871,L'Abbaye,2,rural
+3862,Furna,2,rural
+331,Lotzwil,0,"suburban, young"
+6783,Courchavon,2,rural
+88,Neerach,1,"suburban, high income"
+4004,Densbüren,2,rural
+5926,Pomy,0,"suburban, young"
+4235,Mühlau,0,"suburban, young"
+5764,Vallorbe,0,"suburban, young"
+3253,Marbach (SG),0,"suburban, young"
+2848,Hemmiken,2,rural
+4066,Eggenwil,1,"suburban, high income"
+564,Kandergrund,2,rural
+3791,Zuoz,2,rural
+1216,Silenen,2,rural
+4092,Birr,0,"suburban, young"
+4226,Besenbüren,0,"suburban, young"
+863,Burgistein,2,rural
+5534,Rueyres,0,"suburban, young"
+3983,Medel (Lucmagn),2,rural
+3661,Cazis,2,rural
+737,Hermrigen,2,rural
+218,Ellikon an der Thur,1,"suburban, high income"
+1502,Buochs,1,"suburban, high income"
+2063,Billens-Hennens,0,"suburban, young"
+5212,Ponte Capriasca,1,"suburban, high income"
+154,Küsnacht (ZH),1,"suburban, high income"
+3901,Chur,0,"suburban, young"
+3315,Schänis,2,rural
+6025,Vétroz,0,"suburban, young"
+5097,Brissago,2,rural
+1205,Bürglen (UR),2,rural
+1369,Riemenstalden,0,"suburban, young"
+692,Eschert,2,rural
+883,Seftigen,0,"suburban, young"
+4591,Matzingen,0,"suburban, young"
+4065,Dottikon,0,"suburban, young"
+245,Oberengstringen,0,"suburban, young"
+4721,Bichelsee-Balterswil,0,"suburban, young"
+2854,Nusshof,1,"suburban, high income"
+946,Wachseldorn,2,rural
+389,Meienried,1,"suburban, high income"
+5490,Moiry,2,rural
+6642,Vandoeuvres,1,"suburban, high income"
+3374,Lichtensteig,0,"suburban, young"
+6289,Saas-Balen,2,rural
+220,Hagenbuch,1,"suburban, high income"
+5724,Nyon,0,"suburban, young"
+3341,Gommiswald,1,"suburban, high income"
+2855,Oltingen,2,rural
+2845,Diepflingen,1,"suburban, high income"
+5240,Val Mara,2,rural
+6610,Céligny,1,"suburban, high income"
+617,Niederhünigen,2,rural
+5891,Veytaux,2,rural
+3782,Celerina/Schlarigna,3,"rural, touristic"
+5914,Ependes (VD),2,rural
+726,Plateau de Diesse,2,rural
+879,Riggisberg,2,rural
+976,Graben,2,rural
+5002,Bellinzona,0,"suburban, young"
+6617,Cologny,1,"suburban, high income"
+4318,Schneisingen,1,"suburban, high income"
+1001,Doppleschwand,0,"suburban, young"
+5475,Chavannes-le-Veyron,2,rural
+2769,Münchenstein,0,"suburban, young"
+5589,Prilly,0,"suburban, young"
+2964,Stein am Rhein,1,"suburban, high income"
+2257,Cressier (FR),1,"suburban, high income"
+2616,Fehren,0,"suburban, young"
+6235,Chippis,0,"suburban, young"
+2271,Meyriez,1,"suburban, high income"
+3921,Arosa,3,"rural, touristic"
+6435,La Chaux-du-Milieu,2,rural
+335,Oeschenbach,2,rural
+3882,Küblis,2,rural
+2299,Plaffeien,3,"rural, touristic"
+2309,Wünnewil-Flamatt,0,"suburban, young"
+934,Oberhofen am Thunersee,1,"suburban, high income"
+4117,Thalheim (AG),1,"suburban, high income"
+5557,Fontaines-sur-Grandson,2,rural
+6741,Le Bémont (JU),2,rural
+1346,Schübelbach,0,"suburban, young"
+4495,Hohentannen,2,rural
+405,Ersigen,2,rural
+535,Deisswil bei Münchenbuchsee,2,rural
+6437,Les Ponts-de-Martel,0,"suburban, young"
+2497,Obergösgen,0,"suburban, young"
+4045,Wettingen,0,"suburban, young"
+4224,Beinwil (Freiamt),1,"suburban, high income"
+6634,Pregny-Chambésy,1,"suburban, high income"
+953,Eriswil,2,rural
+3575,Laax,3,"rural, touristic"
+921,Amsoldingen,2,rural
+3395,Bütschwil-Ganterschwil,0,"suburban, young"
+4320,Tegerfelden,0,"suburban, young"
+6629,Meinier,1,"suburban, high income"
+4946,Weinfelden,0,"suburban, young"
+6807,Basse-Allaine,2,rural
+295,Horgen,1,"suburban, high income"
+1371,Sattel,2,rural
+989,Thörigen,2,rural
+5678,Moudon,0,"suburban, young"
+6134,Isérables,2,rural
+6156,Troistorrents,2,rural
+6784,Courgenay,0,"suburban, young"
+5748,Bretonnières,2,rural
+2952,Schleitheim,2,rural
+1069,Weggis,3,"rural, touristic"
+5909,Cheseaux-Noréaz,1,"suburban, high income"
+5743,Arnex-sur-Orbe,2,rural
+4200,Hunzenschwil,0,"suburban, young"
+4431,Roggwil (TG),0,"suburban, young"
+1100,Schlierbach,1,"suburban, high income"
+5727,Saint-Cergue,2,rural
+357,Oberbalm,2,rural
+4104,Lupfig,0,"suburban, young"
+4028,Freienwil,1,"suburban, high income"
+5656,Hautemorges,0,"suburban, young"
+5138,Cugnasco-Gerra,0,"suburban, young"
+1097,Rickenbach (LU),0,"suburban, young"
+4289,Zofingen,0,"suburban, young"
+5721,Gland,0,"suburban, young"
+6811,Damphreux-Lugnez,2,rural
+4173,Oberhof,2,rural
+1099,Schenkon,1,"suburban, high income"
+4711,Affeltrangen,0,"suburban, young"
+1217,Sisikon,2,rural
+37,Ossingen,0,"suburban, young"
+1331,Küssnacht (SZ),1,"suburban, high income"
+980,Inkwil,2,rural
+609,Häutligen,2,rural
+4716,Bettwiesen,0,"suburban, young"
+5499,Senarclens,1,"suburban, high income"
+6113,Salgesch,0,"suburban, young"
+3291,Bad Ragaz,3,"rural, touristic"
+1372,Schwyz,0,"suburban, young"
+1345,Reichenburg,1,"suburban, high income"
+696,Loveresse,2,rural
+3764,Valsot,2,rural
+5688,Syens,0,"suburban, young"
+352,Bolligen,1,"suburban, high income"
+6159,Vouvry,0,"suburban, young"
+4072,Niederwil (AG),0,"suburban, young"
+23,Berg am Irchel,1,"suburban, high income"
+4254,Möhlin,0,"suburban, young"
+2321,Attalens,0,"suburban, young"
+4192,Boniswil,0,"suburban, young"
+4280,Oftringen,0,"suburban, young"
+3723,Rhäzüns,0,"suburban, young"
+2216,Pierrafortscha,0,"suburban, young"
+5162,Cadempino,0,"suburban, young"
+2465,Buchegg,1,"suburban, high income"
+620,Oberthal,2,rural
+4206,Rupperswil,0,"suburban, young"
+5458,Faoug,0,"suburban, young"
+5741,L'Abergement,2,rural
+332,Madiswil,2,rural
+2239,Grolley-Ponthaux,0,"suburban, young"
+1137,Nebikon,0,"suburban, young"
+2554,Riedholz,1,"suburban, high income"
+5728,Signy-Avenex,1,"suburban, high income"
+89,Niederglatt,0,"suburban, young"
+4143,Schmiedrued,2,rural
+5673,Hermenches,2,rural
+3618,Lumnezia,2,rural
+5091,Ascona,3,"rural, touristic"
+2153,Sorens,0,"suburban, young"
+5928,Rovray,2,rural
+2571,Boningen,1,"suburban, high income"
+958,Trachselwald,2,rural
+6778,Bure,2,rural
+2457,Messen,1,"suburban, high income"
+434,Courtelary,2,rural
+66,Opfikon,3,"rural, touristic"
+5436,Saint-Oyens,1,"suburban, high income"
+2122,Pont-en-Ogoz,0,"suburban, young"
+794,Zweisimmen,2,rural
+6291,Saas-Grund,3,"rural, touristic"
+2294,Giffers,0,"suburban, young"
+443,Saint-Imier,0,"suburban, young"
+4288,Wiliberg,1,"suburban, high income"
+60,Höri,0,"suburban, young"
+6742,Les Bois,2,rural
+6261,Arbaz,2,rural
+52,Bassersdorf,0,"suburban, young"
+4048,Würenlos,1,"suburban, high income"
+4724,Eschlikon,0,"suburban, young"
+5556,Fiez,2,rural
+241,Aesch (ZH),1,"suburban, high income"
+4311,Leibstadt,0,"suburban, young"
+3214,Mörschwil,1,"suburban, high income"
+372,Evilard,1,"suburban, high income"
+2790,Roggenburg,2,rural
+2261,Greng,1,"suburban, high income"
+5702,Arzier-Le Muids,1,"suburban, high income"
+2035,Nuvilly,2,rural
+338,Rohrbach,0,"suburban, young"
+6631,Onex,0,"suburban, young"
+4643,Bottighofen,1,"suburban, high income"
+6173,Bitsch,0,"suburban, young"
+3681,Avers,2,rural
+5260,Novazzano,0,"suburban, young"
+4107,Mülligen,1,"suburban, high income"
+1088,Hildisrieden,1,"suburban, high income"
+5405,Gryon,2,rural
+2328,Granges (Veveyse),0,"suburban, young"
+6624,Gy,1,"suburban, high income"
+4062,Berikon,1,"suburban, high income"
+4194,Dintikon,0,"suburban, young"
+563,Frutigen,2,rural
+6623,Le Grand-Saconnex,0,"suburban, young"
+593,Unterseen,3,"rural, touristic"
+3392,Kirchberg (SG),0,"suburban, young"
+5403,Chessel,0,"suburban, young"
+2274,Muntelier,1,"suburban, high income"
+2472,Büren (SO),1,"suburban, high income"
+884,Toffen,1,"suburban, high income"
+5180,Cureglia,1,"suburban, high income"
+401,Aefligen,2,rural
+3805,Castaneda,2,rural
+5804,Jorat-Menthue,2,rural
+2775,Therwil,1,"suburban, high income"
+5586,Lausanne,0,"suburban, young"
+6296,Törbel,2,rural
+3405,Jonschwil,0,"suburban, young"
+3427,Wil (SG),0,"suburban, young"
+227,Seuzach,1,"suburban, high income"
+1103,Sursee,0,"suburban, young"
+2962,Hemishofen,1,"suburban, high income"
+2578,Gunzgen,1,"suburban, high income"
+2305,Schmitten (FR),0,"suburban, young"
+6089,Vex,2,rural
+3234,Diepoldsau,0,"suburban, young"
+4831,Müllheim,0,"suburban, young"
+2499,Stüsslingen,1,"suburban, high income"
+5631,Denens,1,"suburban, high income"
+445,Sonvilier,2,rural
+3733,Tamins,2,rural
+81,Bachs,1,"suburban, high income"
+861,Belp,1,"suburban, high income"
+3972,Seewis im Prättigau,2,rural
+1401,Alpnach,2,rural
+1031,Hochdorf,0,"suburban, young"
+5623,Buchillon,1,"suburban, high income"
+3721,Bonaduz,0,"suburban, young"
+5859,Mont-sur-Rolle,1,"suburban, high income"
+5661,Boulens,2,rural
+2857,Rickenbach (BL),0,"suburban, young"
+6090,Mont-Noble,2,rural
+95,Regensberg,1,"suburban, high income"
+2881,Arboldswil,1,"suburban, high income"
+157,Oetwil am See,0,"suburban, young"
+492,Erlach,1,"suburban, high income"
+6782,Cornol,2,rural
+6708,Courrendlin,0,"suburban, young"
+1364,Ingenbohl,0,"suburban, young"
+724,Nods,2,rural
+4282,Rothrist,0,"suburban, young"
+6158,Vionnaz,0,"suburban, young"
+3663,Masein,2,rural
+1404,Kerns,2,rural
+199,Volketswil,0,"suburban, young"
+4891,Berg (TG),0,"suburban, young"
+3424,Oberbüren,0,"suburban, young"
+5144,Arogno,2,rural
+6452,Cressier (NE),0,"suburban, young"
+6219,Vernayaz,0,"suburban, young"
+1508,Oberdorf (NW),0,"suburban, young"
+5161,Cademario,2,rural
+3701,Andeer,2,rural
+4486,Hauptwil-Gottshaus,2,rural
+5,Hedingen,1,"suburban, high income"
+5268,Vacallo,0,"suburban, young"
+2852,Läufelfingen,2,rural
+408,Hellsau,2,rural
+2826,Giebenach,1,"suburban, high income"
+1024,Emmen,0,"suburban, young"
+4135,Gontenschwil,0,"suburban, young"
+5765,Vaulion,2,rural
+3986,Tujetsch,3,"rural, touristic"
+5903,Bioley-Magnoux,2,rural
+5551,Bonvillars,2,rural
+4064,Büttikon,1,"suburban, high income"
+1067,Udligenswil,1,"suburban, high income"
+2827,Hersberg,1,"suburban, high income"
+2785,Duggingen,1,"suburban, high income"
+3847,Val Müstair,3,"rural, touristic"
+5471,Bettens,0,"suburban, young"
+977,Heimenhausen,2,rural
+4080,Villmergen,0,"suburban, young"
+5701,Arnex-sur-Nyon,1,"suburban, high income"
+540,Jegenstorf,1,"suburban, high income"
+5434,Saint-George,1,"suburban, high income"
+4304,Döttingen,0,"suburban, young"
+2903,Löhningen,1,"suburban, high income"
+6455,Le Landeron,0,"suburban, young"
+6201,Unterbäch,2,rural
+4208,Seengen,1,"suburban, high income"
+1068,Vitznau,3,"rural, touristic"
+3111,Oberegg,2,rural
+4741,Lommis,1,"suburban, high income"
+4232,Geltwil,1,"suburban, high income"
+4621,Warth-Weiningen,1,"suburban, high income"
+197,Schwerzenbach,0,"suburban, young"
+5565,Onnens (VD),2,rural
+4551,Aadorf,0,"suburban, young"
+193,Fällanden,1,"suburban, high income"
+690,Court,2,rural
+6141,Saxon,0,"suburban, young"
+5766,Vuiteboeuf,0,"suburban, young"
+5118,Minusio,0,"suburban, young"
+5762,Sergey,0,"suburban, young"
+5194,Manno,0,"suburban, young"
+4279,Murgenthal,2,rural
+5813,Chevroux,2,rural
+554,Wiler bei Utzenstorf,2,rural
+4273,Bottenwil,1,"suburban, high income"
+4471,Bischofszell,0,"suburban, young"
+1631,Glarus Süd,3,"rural, touristic"
+2405,Niederbuchsiten,0,"suburban, young"
+11,Ottenbach,1,"suburban, high income"
+6601,Aire-la-Ville,1,"suburban, high income"
+988,Seeberg,2,rural
+5559,Giez,0,"suburban, young"
+1081,Beromünster,0,"suburban, young"
+2296,Heitenried,2,rural
+224,Pfungen,0,"suburban, young"
+6721,Rossemaison,0,"suburban, young"
+6084,Hérémence,2,rural
+2,Affoltern am Albis,0,"suburban, young"
+5115,Losone,0,"suburban, young"
+4222,Aristau,1,"suburban, high income"
+889,Thurnen,0,"suburban, young"
+420,Rüdtligen-Alchenflüh,0,"suburban, young"
+4099,Habsburg,1,"suburban, high income"
+498,Müntschemier,0,"suburban, young"
+6194,Eischoll,2,rural
+6119,Turtmann-Unterems,2,rural
+2556,Selzach,0,"suburban, young"
+5077,Pollegio,0,"suburban, young"
+2097,Rue,2,rural
+5206,Neggio,1,"suburban, high income"
+6022,Chamoson,0,"suburban, young"
+5588,Paudex,1,"suburban, high income"
+3003,Schönengrund,2,rural
+4451,Uttwil,1,"suburban, high income"
+3544,Bergün Filisur,2,rural
+944,Uetendorf,1,"suburban, high income"
+152,Herrliberg,1,"suburban, high income"
+213,Brütten,1,"suburban, high income"
+39,Thalheim an der Thur,1,"suburban, high income"
+2478,Nuglar-St. Pantaleon,1,"suburban, high income"
+4324,Zurzach,0,"suburban, young"
+321,Aarwangen,0,"suburban, young"
+2892,Oberdorf (BL),0,"suburban, young"
+41,Truttikon,0,"suburban, young"
+159,Uetikon am See,1,"suburban, high income"
+5640,Lussy-sur-Morges,1,"suburban, high income"
+1131,Grossdietwil,0,"suburban, young"
+5516,Cugy (VD),0,"suburban, young"
+5564,Novalles,2,rural
+5911,Cuarny,2,rural
+5842,Rossinière,2,rural
+587,Matten bei Interlaken,3,"rural, touristic"
+755,Worben,0,"suburban, young"
+5703,Bassins,1,"suburban, high income"
+4040,Spreitenbach,0,"suburban, young"
+307,Meikirch,1,"suburban, high income"
+2056,Fétigny-Ménières,0,"suburban, young"
+5398,Gambarogno,2,rural
+72,Winkel,1,"suburban, high income"
+5530,Pailly,1,"suburban, high income"
+304,Kallnach,2,rural
+4441,Salmsach,0,"suburban, young"
+421,Rumendingen,2,rural
+5017,Sant'Antonino,0,"suburban, young"
+2895,Waldenburg,0,"suburban, young"
+1374,Steinerberg,0,"suburban, young"
+3293,Mels,2,rural
+2121,Haut-Intyamon,2,rural
+632,Wichtrach,0,"suburban, young"
+906,Schangnau,3,"rural, touristic"
+3251,Altstätten,0,"suburban, young"
+3112,Schwende-Rüte,0,"suburban, young"
+5009,Isone,2,rural
+3988,Obersaxen Mundaun,2,rural
+5646,Saint-Prex,1,"suburban, high income"
+6181,Riederalp,2,rural
+6195,Ferden,2,rural
+567,Reichenbach im Kandertal,3,"rural, touristic"
+2761,Aesch (BL),0,"suburban, young"
+2535,Drei Höfe,2,rural
+3292,Flums,2,rural
+5143,Aranno,2,rural
+6111,Leukerbad,3,"rural, touristic"
+297,Bauma,2,rural
+945,Unterlangenegg,2,rural
+574,Brienzwiler,2,rural
+309,Radelfingen,2,rural
+5805,Oron,0,"suburban, young"
+6109,Inden,2,rural
+1405,Lungern,2,rural
+2102,Ursy,0,"suburban, young"
+6785,Courtedoux,2,rural
+6199,Raron,0,"suburban, young"
+5317,Maggia,2,rural
+4071,Jonen,1,"suburban, high income"
+5885,Jongny,1,"suburban, high income"
+5230,Vernate,1,"suburban, high income"
+200,Wangen-Brüttisellen,0,"suburban, young"
+4240,Waltenschwil,0,"suburban, young"
+6246,Saint-Léonard,0,"suburban, young"
+4871,Wagenhausen,2,rural
+869,Kaufdorf,1,"suburban, high income"
+1125,Dagmersellen,0,"suburban, young"
+4237,Oberrüti,1,"suburban, high income"
+5225,Sorengo,0,"suburban, young"
+38,Rheinau,2,rural
+291,Andelfingen,1,"suburban, high income"
+5431,Mollens (VD),2,rural
+1630,Glarus Nord,0,"suburban, young"
+6608,Carouge (GE),0,"suburban, young"
+2054,Estavayer,0,"suburban, young"
+792,Lenk,3,"rural, touristic"
+1009,Werthenstein,0,"suburban, young"
+935,Oberlangenegg,2,rural
+4941,Märstetten,0,"suburban, young"
+975,Farnern,2,rural
+6032,Bourg-Saint-Pierre,2,rural
+4078,Uezwil,1,"suburban, high income"
+3669,Tschappina,2,rural
+6604,Avusy,0,"suburban, young"
+5484,Gollion,1,"suburban, high income"
+5590,Pully,1,"suburban, high income"
+2611,Bärschwil,2,rural
+627,Worb,0,"suburban, young"
+586,Lütschental,2,rural
+1,Aeugst am Albis,1,"suburban, high income"
+2425,Holderbank (SO),0,"suburban, young"
+4239,Sins,0,"suburban, young"
+5723,Mies,1,"suburban, high income"
+2464,Lüsslingen-Nennigkofen,1,"suburban, high income"
+973,Bettenhausen,2,rural
+3036,Wald (AR),2,rural
+5187,Gravesano,1,"suburban, high income"
+2974,Wilchingen,2,rural
+3274,Sennwald,0,"suburban, young"
+2937,Neuhausen am Rheinfall,0,"suburban, young"
+6416,Milvignes,0,"suburban, young"
+51,Bachenbülach,1,"suburban, high income"
+491,Brüttelen,2,rural
+6254,Noble-Contrée,0,"suburban, young"
+3804,Buseno,2,rural
+2079,Grangettes,0,"suburban, young"
+1343,Innerthal,2,rural
+5746,Bavois,0,"suburban, young"
+576,Grindelwald,3,"rural, touristic"
+943,Uebeschi,2,rural
+4901,Birwinken,2,rural
+4081,Widen,1,"suburban, high income"
+1026,Eschenbach (LU),1,"suburban, high income"
+903,Lauperswil,2,rural
+250,Urdorf,0,"suburban, young"
+1082,Büron,0,"suburban, young"
+5924,Orges,0,"suburban, young"
+446,Tramelan,0,"suburban, young"
+1091,Mauensee,1,"suburban, high income"
+351,Bern,0,"suburban, young"
+2782,Brislach,0,"suburban, young"
+5581,Belmont-sur-Lausanne,1,"suburban, high income"
+3001,Herisau,0,"suburban, young"
+6716,Mettembert,2,rural
+4436,Romanshorn,0,"suburban, young"
+5412,Rennaz,0,"suburban, young"
+24,Buch am Irchel,1,"suburban, high income"
+2226,Treyvaux,0,"suburban, young"
+242,Birmensdorf (ZH),1,"suburban, high income"
+6203,Mörel-Filet,2,rural
+703,Reconvilier,0,"suburban, young"
+925,Fahrni,2,rural
+6197,Kippel,2,rural
+870,Kehrsatz,0,"suburban, young"
+5854,Burtigny,2,rural
+5571,Tévenon,2,rural
+6456,Lignières,0,"suburban, young"
+5806,Jorat-Mézières,0,"suburban, young"
+354,Kirchlindach,1,"suburban, high income"
+668,Mühleberg,2,rural
+381,Arch,0,"suburban, young"
+5742,Agiez,2,rural
+5287,Riviera,2,rural
+2584,Starrkirch-Wil,0,"suburban, young"
+4476,Erlen,0,"suburban, young"
+1143,Schötz,0,"suburban, young"
+5154,Bissone,1,"suburban, high income"
+5231,Vezia,0,"suburban, young"
+2481,Witterswil,1,"suburban, high income"
+5511,Assens,1,"suburban, high income"
+763,Erlenbach im Simmental,2,rural
+6758,Saint-Brais,2,rural
+3352,Ebnat-Kappel,2,rural
+4283,Safenwil,0,"suburban, young"
+5216,Pura,0,"suburban, young"
+5514,Bottens,1,"suburban, high income"
+5684,Rossenges,0,"suburban, young"
+6214,Finhaut,2,rural
+766,Oberwil im Simmental,2,rural
+2887,Lampenberg,1,"suburban, high income"
+1706,Oberägeri,1,"suburban, high income"
+496,Ins,0,"suburban, young"
+2791,Röschenz,1,"suburban, high income"
+6057,Fiesch,2,rural
+2115,Torny,0,"suburban, young"
+972,Berken,2,rural
+4144,Schöftland,0,"suburban, young"
+2211,Neyruz (FR),0,"suburban, young"
+4726,Fischingen,2,rural
+842,Lauenen,2,rural
+3787,St. Moritz,3,"rural, touristic"
+3273,Grabs,2,rural
+2480,Seewen,2,rural
+1701,Baar,1,"suburban, high income"
+34,Laufen-Uhwiesen,1,"suburban, high income"
+3952,Jenins,1,"suburban, high income"
+4411,Egnach,0,"suburban, young"
+5843,Rougemont,2,rural
+538,Fraubrunnen,1,"suburban, high income"
+3038,Wolfhalden,1,"suburban, high income"
+5076,Personico,2,rural
+5227,Torricella-Taverne,0,"suburban, young"
+6432,La Brévine,2,rural
+1085,Geuensee,0,"suburban, young"
+5495,Penthalaz,0,"suburban, young"
+6458,Neuchâtel,0,"suburban, young"
+1373,Steinen,0,"suburban, young"
+5921,Molondin,2,rural
+2547,Günsberg,1,"suburban, high income"
+5205,Muzzano,1,"suburban, high income"
+244,Geroldswil,1,"suburban, high income"
+1063,Meggen,1,"suburban, high income"
+6082,Ayent,2,rural
+2891,Niederdorf,0,"suburban, young"
+1054,Ebikon,0,"suburban, young"
+6300,Zermatt,3,"rural, touristic"
+4182,Wölflinswil,0,"suburban, young"
+382,Büetigen,1,"suburban, high income"
+754,Walperswil,2,rural
+2147,Pont-la-Ville,0,"suburban, young"
+2055,Cheyres-Châbles,2,rural
+2137,Hauteville,0,"suburban, young"
+1052,Buchrain,0,"suburban, young"
+2576,Gretzenbach,1,"suburban, high income"
+2099,Siviriez,0,"suburban, young"
+3711,Rongellen,2,rural
+585,Leissigen,2,rural
+5732,Vich,1,"suburban, high income"
+5585,Jouxtens-Mézery,1,"suburban, high income"
+3837,Calanca,2,rural
+5171,Caslano,0,"suburban, young"
+5427,Féchy,1,"suburban, high income"
+1375,Unteriberg,2,rural
+85,Dänikon,0,"suburban, young"
+5754,Juriens,2,rural
+1007,Romoos,2,rural
+1104,Triengen,0,"suburban, young"
+5407,Leysin,3,"rural, touristic"
+1342,Galgenen,1,"suburban, high income"
+99,Schöfflisdorf,1,"suburban, high income"
+1005,Hasle (LU),2,rural
+2501,Winznau,0,"suburban, young"
+3021,Bühler,0,"suburban, young"
+4277,Moosleerau,0,"suburban, young"
+4313,Leuggern,0,"suburban, young"
+5606,Lutry,1,"suburban, high income"
+5498,La Sarraz,0,"suburban, young"
+118,Rüti (ZH),0,"suburban, young"
+438,Orvin,2,rural
+1129,Fischbach,0,"suburban, young"
+5568,Sainte-Croix,2,rural
+4137,Leimbach (AG),0,"suburban, young"
+6009,Simplon,2,rural
+4124,Bözberg,1,"suburban, high income"
+6743,Les Breuleux,2,rural
+922,Blumenstein,2,rural
+959,Walterswil (BE),2,rural
+394,Wengi,2,rural
+5251,Coldrerio,1,"suburban, high income"
+5560,Grandevent,1,"suburban, high income"
+5112,Lavertezzo,0,"suburban, young"
+2138,Jaun,2,rural
+541,Iffwil,1,"suburban, high income"
+6421,La Chaux-de-Fonds,0,"suburban, young"
+101,Steinmaur,1,"suburban, high income"
+6709,Courroux,0,"suburban, young"
+6645,Veyrier,1,"suburban, high income"
+5531,Penthéréaz,2,rural
+630,Allmendingen,1,"suburban, high income"
+6404,Boudry,0,"suburban, young"
+6177,Grengiols,2,rural
+6745,Les Enfers,2,rural
+1711,Zug,1,"suburban, high income"
+5406,Lavey-Morcles,2,rural
+6033,Liddes,2,rural
+1321,Feusisberg,1,"suburban, high income"
+1367,Muotathal,2,rural
+767,Reutigen,2,rural
+2476,Hofstetten-Flüh,1,"suburban, high income"
+606,Brenzikofen,0,"suburban, young"
+731,Aegerten,0,"suburban, young"
+4274,Brittnau,1,"suburban, high income"
+4851,Salenstein,1,"suburban, high income"
+4039,Remetschwil,1,"suburban, high income"
+742,Mörigen,1,"suburban, high income"
+502,Vinelz,1,"suburban, high income"
+5683,Prévonloup,0,"suburban, young"
+2272,Misery-Courtion,0,"suburban, young"
+3781,Bever,2,rural
+4511,Zihlschlacht-Sitterdorf,0,"suburban, young"
+6636,Puplinge,1,"suburban, high income"
+6087,Saint-Martin (VS),2,rural
+708,Schelten,0,"suburban, young"
+2582,Rickenbach (SO),1,"suburban, high income"
+422,Rüti bei Lyssach,2,rural
+5621,Aclens,0,"suburban, young"
+3034,Rehetobel,2,rural
+5315,Linescio,2,rural
+3297,Vilters-Wangs,0,"suburban, young"
+5071,Dalpe,2,rural
+4256,Obermumpf,0,"suburban, young"
+716,Petit-Val,2,rural
+5199,Mezzovico-Vira,0,"suburban, young"
+2612,Beinwil (SO),2,rural
+6137,Martigny-Combe,2,rural
+3946,Untervaz,0,"suburban, young"
+2337,Le Flon,0,"suburban, young"
+3238,Widnau,0,"suburban, young"
+4030,Killwangen,0,"suburban, young"
+4561,Felben-Wellhausen,0,"suburban, young"
+54,Dietlikon,0,"suburban, young"
+992,Wangen an der Aare,0,"suburban, young"
+629,Oberhünigen,2,rural
+231,Zell (ZH),0,"suburban, young"
+2617,Grindel,2,rural
+3808,Rossa,2,rural
+4611,Thundorf,0,"suburban, young"
+605,Bowil,2,rural
+6112,Oberems,2,rural
+4202,Meisterschwanden,1,"suburban, high income"
+4260,Stein (AG),0,"suburban, young"
+5624,Bussigny,0,"suburban, young"
+5010,Lumino,2,rural
+2463,Unterramsern,1,"suburban, high income"
+1058,Horw,0,"suburban, young"
+2701,Basel,0,"suburban, young"
+5752,Croy,2,rural
+6602,Anières,1,"suburban, high income"
+2427,Matzendorf,2,rural
+628,Zäziwil,0,"suburban, young"
+5907,Chavannes-le-Chêne,2,rural
+5707,Chavannes-de-Bogis,1,"suburban, high income"
+4506,Sulgen,0,"suburban, young"
+888,Wald (BE),2,rural
+3786,Samedan,3,"rural, touristic"
+5309,Cerentino,2,rural
+843,Saanen,3,"rural, touristic"
+1347,Tuggen,1,"suburban, high income"
+2304,St. Ursen,2,rural
+3294,Pfäfers,2,rural
+3637,Rothenbrunnen,2,rural
+194,Greifensee,1,"suburban, high income"
+432,Cormoret,2,rural
+756,Twann-Tüscherz,1,"suburban, high income"
+4546,Schlatt (TG),2,rural
+6812,Basse-Vendline,2,rural
+1121,Alberswil,0,"suburban, young"
+4275,Kirchleerau,2,rural
+6217,Saint-Maurice,0,"suburban, young"
+5622,Bremblens,1,"suburban, high income"
+1311,Gersau,1,"suburban, high income"
+3788,S-chanf,2,rural
+336,Reisiswil,2,rural
+4406,Dozwil,1,"suburban, high income"
+3002,Hundwil,3,"rural, touristic"
+582,Iseltwald,2,rural
+2789,Nenzlingen,2,rural
+178,Russikon,1,"suburban, high income"
+938,Sigriswil,3,"rural, touristic"
+6751,Montfaucon,2,rural
+4023,Bergdietikon,1,"suburban, high income"
+4263,Zeiningen,1,"suburban, high income"
+1403,Giswil,2,rural
+12,Rifferswil,1,"suburban, high income"
+33,Kleinandelfingen,1,"suburban, high income"
+6232,Chalais,2,rural
+6139,Riddes,0,"suburban, young"
+3394,Mosnang,2,rural
+3104,Schlatt-Haslen,2,rural
+5613,Bourg-en-Lavaux,1,"suburban, high income"
+2053,Belmont-Broye,0,"suburban, young"
+2841,Anwil,1,"suburban, high income"
+4177,Sisseln,1,"suburban, high income"
+739,Ipsach,1,"suburban, high income"
+57,Freienstein-Teufen,1,"suburban, high income"
+5488,Mauraz,1,"suburban, high income"
+6611,Chancy,0,"suburban, young"
+6267,Veysonnaz,0,"suburban, young"
+2233,Hauterive (FR),0,"suburban, young"
+2325,Châtel-Saint-Denis,0,"suburban, young"
+5873,Le Lieu,2,rural
+6035,Sembrancher,2,rural
+1025,Ermensee,1,"suburban, high income"
+386,Dotzigen,2,rural
+409,Hindelbank,0,"suburban, young"
+5812,Champtauroz,0,"suburban, young"
+410,Höchstetten,2,rural
+5113,Locarno,3,"rural, touristic"
+115,Gossau (ZH),1,"suburban, high income"
+2530,Recherswil,1,"suburban, high income"
+2038,Prévondavaux,2,rural
+6436,Le Locle,0,"suburban, young"
+5281,Biasca,2,rural
+6282,Eisten,2,rural
+65,Oberembrach,1,"suburban, high income"
+2492,Kienberg,2,rural
+931,Homberg,2,rural
+1505,Ennetbürgen,1,"suburban, high income"
+1406,Sachseln,3,"rural, touristic"
+769,Wimmis,2,rural
+841,Gsteig,1,"suburban, high income"
+413,Koppigen,0,"suburban, young"
+3670,Urmein,2,rural
+6792,Grandfontaine,2,rural
+5236,Collina d'Oro,1,"suburban, high income"
+3441,Andwil (SG),1,"suburban, high income"
+2265,Kerzers,0,"suburban, young"
+1062,Malters,0,"suburban, young"
+5886,Montreux,3,"rural, touristic"
+1207,Flüelen,0,"suburban, young"
+2858,Rothenfluh,2,rural
+5760,Rances,0,"suburban, young"
+4257,Olsberg,1,"suburban, high income"
+2275,Murten,0,"suburban, young"
+58,Glattfelden,0,"suburban, young"
+2500,Trimbach,0,"suburban, young"
+5151,Bioggio,0,"suburban, young"
+4106,Mönthal,1,"suburban, high income"
+552,Utzenstorf,2,rural
+6771,Alle,0,"suburban, young"
+6614,Choulex,1,"suburban, high income"
+4035,Niederrohrdorf,1,"suburban, high income"
+4073,Oberlunkhofen,1,"suburban, high income"
+403,Bäriswil,1,"suburban, high income"
+4170,Laufenburg,0,"suburban, young"
+3022,Gais,1,"suburban, high income"
+6007,Naters,2,rural
+136,Langnau am Albis,1,"suburban, high income"
+909,Trubschachen,2,rural
+296,Illnau-Effretikon,0,"suburban, young"
+3985,Sumvitg,2,rural
+219,Elsau,1,"suburban, high income"
+433,Cortébert,2,rural
+329,Langenthal,0,"suburban, young"
+121,Wetzikon (ZH),0,"suburban, young"
+3037,Walzenhausen,2,rural
+5533,Poliez-Pittet,1,"suburban, high income"
+70,Wasterkingen,1,"suburban, high income"
+5497,Pompaples,0,"suburban, young"
+603,Biglen,0,"suburban, young"
+151,Erlenbach (ZH),1,"suburban, high income"
+736,Hagneck,1,"suburban, high income"
+6633,Plan-les-Ouates,0,"suburban, young"
+2860,Rünenberg,1,"suburban, high income"
+6295,Täsch,2,rural
+1506,Ennetmoos,1,"suburban, high income"
+6626,Jussy,1,"suburban, high income"
+957,Sumiswald,2,rural
+4013,Unterentfelden,0,"suburban, young"
+5790,Maracon,2,rural
+64,Nürensdorf,1,"suburban, high income"
+5539,Vuarrens,1,"suburban, high income"
+6638,Satigny,0,"suburban, young"
+3298,Walenstadt,2,rural
+701,Perrefitte,2,rural
+3561,Poschiavo,3,"rural, touristic"
+2471,Bättwil,1,"suburban, high income"
+2194,Ferpicloz,0,"suburban, young"
+1066,Schwarzenberg,2,rural
+2044,Surpierre,2,rural
+3101,Appenzell,3,"rural, touristic"
+612,Konolfingen,0,"suburban, young"
+1142,Roggliswil,0,"suburban, young"
+929,Hilterfingen,1,"suburban, high income"
+5141,Agno,0,"suburban, young"
+3211,Berg (SG),1,"suburban, high income"
+4590,Hüttlingen,2,rural
+4111,Riniken,1,"suburban, high income"
+5853,Bursins,1,"suburban, high income"
+885,Uttigen,1,"suburban, high income"
+3426,Zuzwil (SG),1,"suburban, high income"
+2254,Courtepin,0,"suburban, young"
+4205,Othmarsingen,0,"suburban, young"
+4029,Gebenstorf,1,"suburban, high income"
+6622,Genthod,1,"suburban, high income"
+939,Steffisburg,0,"suburban, young"
+745,Port,1,"suburban, high income"
+2832,Ramlinsburg,1,"suburban, high income"
+5799,Servion,1,"suburban, high income"
+762,Diemtigen,3,"rural, touristic"
+5249,Castel San Pietro,2,rural
+5706,Borex,1,"suburban, high income"
+2932,Beringen,0,"suburban, young"
+561,Adelboden,3,"rural, touristic"
+138,Richterswil,1,"suburban, high income"
+2575,Fulenbach,1,"suburban, high income"
+2162,Bas-Intyamon,2,rural
+5402,Bex,2,rural
+2117,Villaz,0,"suburban, young"
+4951,Wigoltingen,2,rural
+5716,Eysins,1,"suburban, high income"
+3834,Roveredo (GR),2,rural
+2622,Zullwil,0,"suburban, young"
+4063,Bremgarten (AG),0,"suburban, young"
+1704,Menzingen,0,"suburban, young"
+1040,Rothenburg,1,"suburban, high income"
+6198,Niedergesteln,2,rural
+248,Uitikon,1,"suburban, high income"
+2856,Ormalingen,1,"suburban, high income"
+4068,Hägglingen,1,"suburban, high income"
+1215,Seelisberg,2,rural
+2585,Walterswil (SO),2,rural
+5652,Villars-sous-Yens,0,"suburban, young"
+1132,Hergiswil bei Willisau,2,rural
+2051,Delley-Portalban,2,rural
+6153,Monthey,0,"suburban, young"
+3863,Jenaz,2,rural
+431,Corgémont,2,rural
+6423,La Sagne,2,rural
+390,Meinisberg,0,"suburban, young"
+3004,Schwellbrunn,2,rural
+4038,Obersiggenthal,0,"suburban, young"
+493,Finsterhennen,0,"suburban, young"
+5892,Blonay - Saint-Légier,1,"suburban, high income"
+711,Sorvilier,2,rural
+6831,Moutier,0,"suburban, young"
+6718,Movelier,2,rural
+3673,Domleschg,2,rural
+326,Gondiswil,2,rural
+6077,Goms,3,"rural, touristic"
+4134,Dürrenäsch,1,"suburban, high income"
+1632,Glarus,0,"suburban, young"
+2518,Etziken,1,"suburban, high income"
+5819,Henniez,0,"suburban, young"
+5397,Centovalli,2,rural
+4264,Zuzgen,2,rural
+3715,Muntogna da Schons,2,rural
+5483,Ferreyres,1,"suburban, high income"
+160,Zumikon,1,"suburban, high income"
+867,Gurzelen,2,rural
+6413,Rochefort,2,rural
+2174,Avry,0,"suburban, young"
+2573,Dulliken,0,"suburban, young"
+4140,Oberkulm,0,"suburban, young"
+750,Sutz-Lattrigen,1,"suburban, high income"
+6641,Troinex,1,"suburban, high income"
+2495,Niedergösgen,0,"suburban, young"
+2295,Bösingen,1,"suburban, high income"
+6298,Visperterminen,2,rural
+391,Oberwil bei Büren,2,rural
+2266,Kleinbösingen,1,"suburban, high income"
+3732,Flims,3,"rural, touristic"
+6288,Saas-Almagell,2,rural
+1059,Kriens,0,"suburban, young"
+6808,Clos du Doubs,3,"rural, touristic"
+2050,Les Montets,0,"suburban, young"
+5491,Mont-la-Ville,2,rural
+6643,Vernier,0,"suburban, young"
+4033,Mellingen,0,"suburban, young"
+3203,St. Gallen,0,"suburban, young"
+2532,Subingen,0,"suburban, young"
+2821,Arisdorf,1,"suburban, high income"
+786,Schattenhalb,2,rural
+393,Rüti bei Büren,2,rural
+2548,Hubersdorf,1,"suburban, high income"
+6010,Termen,2,rural
+359,Vechigen,1,"suburban, high income"
+5611,Savigny,1,"suburban, high income"
+979,Herzogenbuchsee,0,"suburban, young"
+5555,Corcelles-près-Concise,2,rural
+5648,Saint-Sulpice (VD),0,"suburban, young"
+2862,Tecknau,0,"suburban, young"
+5426,Bougy-Villars,1,"suburban, high income"
+2824,Frenkendorf,0,"suburban, young"
+243,Dietikon,0,"suburban, young"
+4147,Zetzwil,2,rural
+4142,Schlossrued,2,rural
+13,Stallikon,1,"suburban, high income"
+2404,Neuendorf,0,"suburban, young"
+4285,Strengelbach,0,"suburban, young"
+5481,Dizy,0,"suburban, young"
+2445,Biezwil,2,rural
+4811,Herdern,2,rural
+6712,Develier,0,"suburban, young"
+2853,Maisprach,1,"suburban, high income"
+982,Niederönz,0,"suburban, young"
+2904,Neunkirch,2,rural
+226,Schlatt (ZH),2,rural
+6790,Fontenais,2,rural
+1407,Sarnen,3,"rural, touristic"
+1218,Spiringen,2,rural
+1023,Ballwil,0,"suburban, young"
+161,Zollikon,1,"suburban, high income"
+180,Weisslingen,1,"suburban, high income"
+5830,Villarzel,2,rural
+1123,Altishofen,0,"suburban, young"
+6215,Massongex,0,"suburban, young"
+2542,Bellach,0,"suburban, young"
+156,Meilen,1,"suburban, high income"
+345,Wynau,2,rural
+4671,Kreuzlingen,0,"suburban, young"
+1083,Buttisholz,0,"suburban, young"
+6023,Conthey,0,"suburban, young"
+5117,Mergoscia,2,rural
+671,Wileroltigen,0,"suburban, young"
+4201,Lenzburg,0,"suburban, young"
+5208,Origlio,1,"suburban, high income"
+5675,Lucens,0,"suburban, young"
+3638,Scharans,2,rural
+5428,Gimel,0,"suburban, young"
+3256,Rüthi (SG),0,"suburban, young"
+6297,Visp,0,"suburban, young"
+5910,Cronay,2,rural
+735,Epsach,2,rural
+5609,Rivaz,0,"suburban, young"
+6283,Embd,2,rural
+2788,Liesberg,2,rural
+5399,Verzasca,2,rural
+5785,Corcelles-le-Jorat,0,"suburban, young"
+5704,Begnins,1,"suburban, high income"
+2198,Granges-Paccot,0,"suburban, young"
+5591,Renens (VD),0,"suburban, young"
+2455,Lüterkofen-Ichertswil,1,"suburban, high income"
+6417,La Grande Béroche,0,"suburban, young"
+2580,Kappel (SO),1,"suburban, high income"
+5934,Valeyres-sous-Ursins,1,"suburban, high income"
+5587,Le Mont-sur-Lausanne,1,"suburban, high income"
+3005,Stein (AR),2,rural
+2865,Wenslingen,2,rural
+611,Kiesen,1,"suburban, high income"
+5167,Canobbio,0,"suburban, young"
+5120,Muralto,3,"rural, touristic"
+181,Wila,0,"suburban, young"
+3662,Flerden,2,rural
+5429,Longirod,2,rural
+2866,Wintersingen,2,rural
+6512,Val-de-Travers,2,rural
+2919,Stetten (SH),1,"suburban, high income"
+2068,Châtonnaye,0,"suburban, young"
+1212,Realp,2,rural
+435,La Ferrière,2,rural
+6615,Collex-Bossy,1,"suburban, high income"
+990,Walliswil bei Niederbipp,2,rural
+3275,Sevelen,0,"suburban, young"
+1145,Ufhusen,0,"suburban, young"
+2403,Kestenholz,0,"suburban, young"
+4781,Wängi,0,"suburban, young"
+626,Walkringen,2,rural
+1702,Cham,1,"suburban, high income"
+2933,Buchberg,1,"suburban, high income"
+4037,Oberrohrdorf,1,"suburban, high income"
+82,Boppelsen,1,"suburban, high income"
+1055,Gisikon,1,"suburban, high income"
+3672,Safiental,2,rural
+94,Otelfingen,1,"suburban, high income"
+4163,Frick,0,"suburban, young"
+2784,Dittingen,2,rural
+2765,Binningen,1,"suburban, high income"
+5629,Clarmont,1,"suburban, high income"
+499,Siselen,2,rural
+5863,Vinzel,1,"suburban, high income"
+5522,Fey,0,"suburban, young"
+1139,Pfaffnau,0,"suburban, young"
+2764,Biel-Benken,1,"suburban, high income"
+1039,Römerswil,2,rural
+1089,Knutwil,0,"suburban, young"
+4110,Remigen,1,"suburban, high income"
+1348,Vorderthal,2,rural
+8,Maschwanden,1,"suburban, high income"
+4276,Kölliken,0,"suburban, young"
+5408,Noville,2,rural
+6037,Val de Bagnes,3,"rural, touristic"
+3393,Lütisburg,2,rural
+1710,Walchwil,1,"suburban, high income"
+6628,Lancy,0,"suburban, young"
+3821,Lostallo,2,rural
+5923,Oppens,2,rural
+793,St. Stephan,2,rural
+6750,Lajoux (JU),2,rural
+5242,Balerna,0,"suburban, young"
+4132,Birrwil,1,"suburban, high income"
+116,Grüningen,1,"suburban, high income"
+4751,Rickenbach (TG),0,"suburban, young"
+749,Studen (BE),0,"suburban, young"
+2828,Lausen,0,"suburban, young"
+2230,Villarsel-sur-Marly,2,rural
+1323,Wollerau,1,"suburban, high income"
+1206,Erstfeld,2,rural
+2043,Sévaz,0,"suburban, young"
+5226,Capriasca,2,rural
+361,Zollikofen,0,"suburban, young"
+333,Melchnau,2,rural
+2155,Vaulruz,0,"suburban, young"
+1135,Luthern,2,rural
+303,Grossaffoltern,2,rural
+3543,Surses,3,"rural, touristic"
+2067,Le Châtelard,2,rural
+3007,Waldstatt,0,"suburban, young"
+2851,Kilchberg (BL),1,"suburban, high income"
+83,Buchs (ZH),0,"suburban, young"
+5492,Montricher,2,rural
+141,Thalwil,1,"suburban, high income"
+594,Wilderswil,3,"rural, touristic"
+4027,Fislisbach,0,"suburban, young"
+153,Hombrechtikon,1,"suburban, high income"
+5637,Lavigny,0,"suburban, young"
+923,Buchholterberg,2,rural
+1220,Wassen,2,rural
+2572,Däniken,0,"suburban, young"
+4034,Neuenhof,0,"suburban, young"
+4261,Wallbach,1,"suburban, high income"
+3981,Breil/Brigels,3,"rural, touristic"
+5730,Trélex,1,"suburban, high income"
+5541,Goumoëns,1,"suburban, high income"
+2868,Zeglingen,2,rural
+500,Treiten,2,rural
+5404,Corbeyrier,2,rural
+5715,Duillier,1,"suburban, high income"
+4077,Tägerig,0,"suburban, young"
+215,Dättlikon,1,"suburban, high income"
+301,Aarberg,0,"suburban, young"
+4199,Holderbank (AG),0,"suburban, young"
+2885,Eptingen,2,rural
+3962,Schiers,2,rural
+2550,Langendorf,1,"suburban, high income"
+5496,Penthaz,0,"suburban, young"
+86,Dielsdorf,0,"suburban, young"
+1107,Wolhusen,0,"suburban, young"
+2426,Laupersdorf,2,rural
+3582,Schluein,2,rural
+362,Ittigen,0,"suburban, young"
+575,Därligen,2,rural
+2867,Wittinsburg,0,"suburban, young"
+2766,Birsfelden,0,"suburban, young"
+6205,Bettmeralp,2,rural
+5310,Cevio,2,rural
+6281,Baltschieder,2,rural
+904,Röthenbach im Emmental,2,rural
+195,Maur,1,"suburban, high income"
+6263,Grimisuat,0,"suburban, young"
+2825,Füllinsdorf,1,"suburban, high income"
+251,Weiningen (ZH),1,"suburban, high income"
+2586,Wangen bei Olten,0,"suburban, young"
+2889,Lauwil,2,rural
+3514,Schmitten (GR),2,rural
+3792,Bregaglia,3,"rural, touristic"
+1061,Luzern,3,"rural, touristic"
+5883,Corseaux,1,"suburban, high income"
+5639,Lully (VD),1,"suburban, high income"
+5931,Treycovagnes,0,"suburban, young"
+356,Muri bei Bern,1,"suburban, high income"
+589,Oberried am Brienzersee,2,rural
+2148,Riaz,0,"suburban, young"
+4095,Brugg,0,"suburban, young"
+1030,Hitzkirch,0,"suburban, young"
+3032,Heiden,3,"rural, touristic"
+3951,Fläsch,1,"suburban, high income"
+707,Saules (BE),2,rural
+5423,Ballens,0,"suburban, young"
+3006,Urnäsch,2,rural
+2938,Rüdlingen,1,"suburban, high income"
+1002,Entlebuch,2,rural
+3785,La Punt Chamues-ch,2,rural
+2029,Montagny (FR),0,"suburban, young"
+905,Rüderswil,2,rural
+3236,St. Margrethen,0,"suburban, young"
+4641,Altnau,1,"suburban, high income"
+4207,Schafisheim,1,"suburban, high income"
+5108,Gordola,0,"suburban, young"
+3506,Vaz/Obervaz,3,"rural, touristic"
+6248,Sierre,0,"suburban, young"
+2534,Zuchwil,0,"suburban, young"
+6713,Ederswiler,2,rural
+868,Jaberg,1,"suburban, high income"
+2834,Ziefen,1,"suburban, high income"
+5503,Vufflens-la-Ville,1,"suburban, high income"
+5627,Chavannes-près-Renens,0,"suburban, young"
+2041,Saint-Aubin (FR),0,"suburban, young"
+6290,Saas-Fee,3,"rural, touristic"
+2614,Büsserach,0,"suburban, young"
+3035,Reute (AR),2,rural
+2703,Riehen,1,"suburban, high income"
+4195,Egliswil,0,"suburban, young"
+4501,Kradolf-Schönenberg,0,"suburban, young"
+414,Krauchthal,2,rural
+791,Boltigen,2,rural
+4012,Suhr,0,"suburban, young"
+5717,Founex,1,"suburban, high income"
+4921,Bussnang,2,rural
+5489,Mex (VD),1,"suburban, high income"
+747,Scheuren,1,"suburban, high income"
+951,Affoltern im Emmental,0,"suburban, young"
+411,Kernenried,2,rural
+615,Mirchel,0,"suburban, young"
+2096,Romont (FR),0,"suburban, young"
+3233,Berneck,1,"suburban, high income"
+6753,Muriaux,2,rural
+985,Ochlenberg,2,rural
+948,Forst-Längenbühl,2,rural
+6292,St. Niklaus,2,rural
+5482,Eclépens,1,"suburban, high income"
+2844,Buus,2,rural
+198,Uster,0,"suburban, young"
+14,Wettswil am Albis,1,"suburban, high income"
+1709,Unterägeri,1,"suburban, high income"
+4223,Auw,0,"suburban, young"
+402,Alchenstorf,2,rural
+305,Kappelen,1,"suburban, high income"
+5518,Echallens,0,"suburban, young"
+2621,Nunningen,2,rural
+4024,Birmenstorf (AG),1,"suburban, high income"
+5221,Savosa,0,"suburban, young"
+5414,Villeneuve (VD),0,"suburban, young"
+6757,Saignelégier,3,"rural, touristic"
+6213,Evionnaz,2,rural
+3232,Balgach,0,"suburban, young"
+1341,Altendorf,1,"suburban, high income"
+294,Elgg,1,"suburban, high income"
+3955,Landquart,0,"suburban, young"
+5860,Perroy,1,"suburban, high income"
+1122,Altbüron,0,"suburban, young"
+2822,Augst,1,"suburban, high income"
+5851,Allaman,2,rural
+1136,Menznau,0,"suburban, young"
+261,Zürich,0,"suburban, young"
+3379,Wattwil,0,"suburban, young"
+3835,San Vittore,2,rural
+3,Bonstetten,1,"suburban, high income"
+2787,Laufen,0,"suburban, young"
+3581,Sagogn,2,rural
+6218,Salvan,2,rural
+4165,Gipf-Oberfrick,1,"suburban, high income"
+3359,Wildhaus-Alt St. Johann,3,"rural, touristic"
+2931,Bargen (SH),0,"suburban, young"
+2601,Solothurn,0,"suburban, young"
+2847,Häfelfingen,2,rural
+4233,Kallern,1,"suburban, high income"
+2258,Fräschels,1,"suburban, high income"
+2134,Grandvillard,2,rural
+97,Rümlang,0,"suburban, young"
+4196,Fahrwangen,0,"suburban, young"
+3231,Au (SG),0,"suburban, young"
+196,Mönchaltorf,1,"suburban, high income"
+3712,Zillis-Reischen,2,rural
+6202,Wiler (Lötschen),2,rural
+84,Dällikon,0,"suburban, young"
+59,Hochfelden,1,"suburban, high income"
+2238,Bois-d'Amont,0,"suburban, young"
+363,Ostermundigen,0,"suburban, young"
+2323,Bossonnens,0,"suburban, young"
+4198,Hendschiken,0,"suburban, young"
+5705,Bogis-Bossey,1,"suburban, high income"
+5176,Comano,1,"suburban, high income"
+5553,Champagne,0,"suburban, young"
+247,Schlieren,0,"suburban, young"
+5902,Belmont-sur-Yverdon,2,rural
+4307,Full-Reuenthal,1,"suburban, high income"
+6789,Fahy,2,rural
+342,Thunstetten,0,"suburban, young"
+3954,Malans,1,"suburban, high income"
+591,Saxeten,2,rural
+852,Guggisberg,2,rural
+5610,Saint-Saphorin (Lavaux),1,"suburban, high income"
+733,Brügg,0,"suburban, young"
+2830,Lupsingen,1,"suburban, high income"
+5196,Massagno,0,"suburban, young"
+4204,Niederlenz,0,"suburban, young"
+5592,Romanel-sur-Lausanne,0,"suburban, young"
+3031,Grub (AR),2,rural
+1368,Oberiberg,1,"suburban, high income"
+385,Diessbach bei Büren,0,"suburban, young"
+135,Kilchberg (ZH),1,"suburban, high income"
+670,Neuenegg,0,"suburban, young"
+2123,Botterens,2,rural
+96,Regensdorf,0,"suburban, young"
+546,Münchenbuchsee,0,"suburban, young"
+1084,Eich,1,"suburban, high income"
+581,Interlaken,3,"rural, touristic"
+5690,Villars-le-Comte,2,rural
+782,Guttannen,2,rural
+543,Mattstetten,1,"suburban, high income"
+29,Flurlingen,1,"suburban, high income"
+2772,Pfeffingen,1,"suburban, high income"
+5831,Valbroye,2,rural
+669,Münchenwiler,1,"suburban, high income"
+3202,Muolen,0,"suburban, young"
+4001,Aarau,0,"suburban, young"
+5415,Yvorne,2,rural
+2702,Bettingen,1,"suburban, high income"
+6002,Brig-Glis,3,"rural, touristic"
+2135,Gruyères,3,"rural, touristic"
+3722,Domat/Ems,0,"suburban, young"
+5238,Monteceneri,2,rural
+4139,Menziken,0,"suburban, young"
+1004,Flühli,0,"suburban, young"
+2528,Obergerlafingen,1,"suburban, high income"
+785,Meiringen,3,"rural, touristic"
+4696,Tägerwilen,1,"suburban, high income"
+2859,Rümlingen,2,rural
+5395,Lema,2,rural
+3746,Zernez,3,"rural, touristic"
+5474,La Chaux (Cossonay),2,rural
+5635,Ecublens (VD),0,"suburban, young"
+565,Kandersteg,3,"rural, touristic"
+5922,Montagny-près-Yverdon,0,"suburban, young"
+90,Niederhasli,0,"suburban, young"
+2846,Gelterkinden,0,"suburban, young"
+5203,Morcote,1,"suburban, high income"
+2292,Brünisried,2,rural
+6632,Perly-Certoux,0,"suburban, young"
+2114,Villorsonnens,0,"suburban, young"
+55,Eglisau,1,"suburban, high income"
+6433,Brot-Plamboz,2,rural
+2236,Gibloux,0,"suburban, young"
+751,Täuffelen,1,"suburban, high income"
+412,Kirchberg (BE),0,"suburban, young"
+2842,Böckten,1,"suburban, high income"
+5862,Tartegnin,0,"suburban, young"
+6511,Les Verrières,2,rural
+2262,Gurmels,1,"suburban, high income"
+4601,Neunforn,1,"suburban, high income"
+4044,Untersiggenthal,0,"suburban, young"
+2163,Val-de-Charmey,2,rural
+5479,Cuarnens,2,rural
+2250,Courgevaux,0,"suburban, young"
+10,Obfelden,0,"suburban, young"
+1209,Gurtnellen,3,"rural, touristic"
+26,Dorf,0,"suburban, young"
+3891,Luzein,2,rural
+3408,Uzwil,0,"suburban, young"
+5554,Concise,2,rural
+741,Merzligen,1,"suburban, high income"
+2008,Châtillon (FR),1,"suburban, high income"
+761,Därstetten,2,rural
+2951,Beggingen,2,rural
+3695,Sufers,2,rural
+4566,Frauenfeld,0,"suburban, young"
+2173,Autigny,0,"suburban, young"
+2914,Büttenhardt,1,"suburban, high income"
+5872,Le Chenit,3,"rural, touristic"
+3832,Grono,2,rural
+5131,Tenero-Contra,0,"suburban, young"
+3219,Untereggen,1,"suburban, high income"
+5827,Trey,0,"suburban, young"
+5719,Gingins,1,"suburban, high income"
+6285,Grächen,2,rural
+2762,Allschwil,1,"suburban, high income"
+706,Saicourt,2,rural
+5583,Crissier,0,"suburban, young"
+2519,Gerlafingen,0,"suburban, young"
+2303,St. Silvester,0,"suburban, young"
+371,Biel/Bienne,0,"suburban, young"
+311,Schüpfen,1,"suburban, high income"
+2149,La Roche,2,rural
+6116,Varen,2,rural
+312,Seedorf (BE),2,rural
+5750,Les Clées,2,rural
+4009,Muhen,1,"suburban, high income"
+191,Dübendorf,0,"suburban, young"
+2086,Massonnens,0,"suburban, young"
+5937,Vugelles-La Mothe,2,rural
+5693,Montanaire,2,rural
+3619,Ilanz/Glion,3,"rural, touristic"
+1147,Wikon,2,rural
+302,Bargen (BE),2,rural
+216,Dinhard,1,"suburban, high income"
+6640,Thônex,0,"suburban, young"
+732,Bellmund,1,"suburban, high income"
+715,Rebévelier,0,"suburban, young"
+5003,Cadenazzo,0,"suburban, young"
+6704,Châtillon (JU),0,"suburban, young"
+2479,Rodersdorf,1,"suburban, high income"
+5803,Vulliens,2,rural
+4002,Biberstein,1,"suburban, high income"
+6157,Val-d'Illiez,2,rural
+4841,Pfyn,0,"suburban, young"
+2767,Bottmingen,1,"suburban, high income"

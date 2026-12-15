@@ -236,7 +236,64 @@ The EDA is in [Notebook 04](notebooks/04_eda_and_statistical_tests.ipynb). The d
 
 ## Modeling and Evaluation
 
-> Description of the target variable, the explanatory variables and the chosen model (regression or classification) including the reasoning. Evaluation with suitable metrics (e.g. R², RMSE, accuracy, precision, recall) and correct interpretation of the results. Explanation of how the research question goes beyond pure prediction.
+The models are in [Notebook 05](notebooks/05_models_and_clustering.ipynb).
+
+### Target, explanatory variables and models
+
+- **Target:** number of vegan restaurants per municipality (count models) or density per 1,000 inhabitants (OLS).
+- **Explanatory variables:** share aged 20-29 (H1), log taxable income per taxpayer (H2), urban-rural type with *rural* as reference (H3), log(1 + hotel overnight stays per inhabitant) (H4), language region as control. All variance inflation factors are below 2.2, so there is no problematic multicollinearity. Population density is not used together with the urban-rural type because it is part of its definition.
+
+| Model | Why |
+| :----- | :----- |
+| **OLS on the density (baseline)** | Standard linear regression from the module, with heteroscedasticity-robust standard errors (HC3). |
+| **Poisson regression with offset** | The target is a count with 92.5 % zeros. With `log(population)` as offset, the model explains the **rate per inhabitant**; `exp(coefficient)` is the factor by which the density changes (incidence rate ratio, IRR). |
+| **Negative binomial regression with offset** | Like Poisson, but allows overdispersion (variance larger than the mean). |
+
+### Evaluation
+
+Train/test split 70/30, **stratified** by "has a restaurant" (111 and 47 municipalities with a restaurant), plus 5-fold cross-validation. All models are compared on the same scale (predicted number of restaurants).
+
+| Model | RMSE test | MAE test | R² test | AIC | Fit on training |
+| :----- | ----: | ----: | ----: | ----: | ----: |
+| Naive (mean density × population) | 6.99 | 0.640 | 0.25 | | |
+| OLS on density | 6.19 | 0.531 | 0.41 | | adj. R² = 0.007 |
+| Poisson with offset | 4.16 | 0.422 | 0.73 | 825.8 | McFadden R² = 0.29 |
+| Negative binomial with offset | 4.81 | 0.443 | 0.64 | 801.8 | McFadden R² = 0.13 |
+
+5-fold cross-validation (mean RMSE ± SD): OLS 2.28 ± 2.60, Poisson 1.59 ± 1.42, negative binomial 1.83 ± 1.87.
+
+**Interpretation of the metrics.**
+- Both count models are clearly better than OLS and the naive model. OLS explains almost nothing (adj. R² = 0.007) and predicts a negative density for 74 training municipalities, which is impossible.
+- The RMSE is dominated by a few large cities: Zurich is in the test set with 190 restaurants (predicted: Poisson 95, negative binomial 78, OLS 44). The MAE, which is less sensitive to these outliers, is almost the same for both count models.
+- **Overdispersion:** the dispersion statistic of the Poisson model is 1.98, and the likelihood-ratio test against the negative binomial model is significant (LR = 26.0, p < 0.001). The negative binomial model has the lower AIC and reproduces the many zeros better (expected zeros in the test set: 574 vs. 565 Poisson, observed 586).
+- **Choice:** because the goal is **explanation**, the negative binomial model is used for the interpretation. Under overdispersion, the Poisson model underestimates the standard errors, so its p-values would be too optimistic. The Poisson model would be the choice for pure prediction of the counts.
+
+### Final model and hypotheses (negative binomial, all 2,110 municipalities)
+
+| Hypothesis | Variable | IRR | 95 % CI | p-value | Result |
+| :----- | :----- | ----: | :----: | ----: | :----- |
+| H1 | Share aged 20-29 (+1 percentage point) | 1.19 | 1.10-1.30 | < 0.001 | supported |
+| H2 | Log income (+1 log unit) | 1.07 | 0.48-2.38 | 0.874 | not supported |
+| H3 | Urban vs. rural | 1.59 | 1.02-2.47 | 0.041 | supported |
+| H3 | Intermediate vs. rural | 0.75 | 0.42-1.36 | 0.345 | no difference |
+| H4 | Log(1 + overnight stays per inhabitant) (+1 log unit) | 1.80 | 1.61-2.00 | < 0.001 | supported |
+| Control | French- vs. German-speaking | 0.45 | 0.30-0.67 | < 0.001 | |
+| Control | Italian- vs. German-speaking | 0.81 | 0.40-1.63 | 0.560 | |
+
+McFadden pseudo-R² = 0.135, AIC = 1163.0, α = 0.75 (p < 0.001).
+
+**Reading example:** with all other characteristics held constant, one percentage point more inhabitants aged 20 to 29 goes together with a 19 % higher density of vegan restaurants. Urban municipalities have a 59 % higher density than rural municipalities with the same age structure, income, tourism and language region.
+
+<img src="figures/model_effects.png" alt="Predicted density by share aged 20-29, urban-rural type and overnight stays" width="900">
+
+<img src="figures/model_diagnostics.png" alt="Residuals of OLS and negative binomial model, observed vs. expected counts" width="900">
+
+### Beyond pure prediction
+
+The research question is explanatory: the models compare **groups** of municipalities (urban, intermediate, rural; German-, French-, Italian-speaking) while the other characteristics are held constant. Two results only become visible in the model and not in the simple group comparison of the EDA:
+
+- In the EDA, rural municipalities had the highest mean density. Once tourism is controlled for, **urban municipalities have a significantly higher density than rural ones** (IRR 1.59). The high rural values are therefore explained by tourism (H4), not by the rural character.
+- **French-speaking municipalities** have less than half the density of comparable German-speaking municipalities (IRR 0.45). The difference already seen in the EDA (pooled density 0.046 vs. 0.092) therefore remains when age structure, income, type and tourism are held constant; it is not explained by these characteristics.
 
 # Additional Requirements
 
@@ -244,7 +301,13 @@ The additional requirements make extra points possible. For each additional requ
 
 ## Creativity of the Implementation
 
-> Description of what goes beyond the content of the lectures and exercises (e.g. own data sources, special analyses or visualizations).
+The following elements go beyond the content of the lectures and exercises:
+
+- **Count models with offset** (Poisson and negative binomial regression with `log(population)` as offset) instead of only a linear regression, including an overdispersion test, a comparison of observed and expected counts and the interpretation as incidence rate ratios ([Notebook 05](notebooks/05_models_and_clustering.ipynb)).
+- **Harmonization of municipal mergers** with the official BFS correspondence table: the counts of old municipalities are summed up before shares are computed ([Notebook 03](notebooks/03_municipality_features.ipynb)).
+- **Five sources collected via APIs**: Overpass API (OpenStreetMap), BFS REST API (commune register), BFS STAT-TAB PxWeb API (STATPOP and HESTA, with metadata-based selection of the values), plus the ESTV tax statistics.
+- **Robust statistics** where the assumptions of the classic tests are violated: Welch ANOVA, Kruskal-Wallis test and Tukey post-hoc test in addition to the ANOVA ([Notebook 04](notebooks/04_eda_and_statistical_tests.ipynb)).
+- **Effect plots** that translate the coefficients into predicted densities for a typical municipality.
 
 ## PostgreSQL Database
 
@@ -296,7 +359,21 @@ The assumptions of the classic ANOVA (normality, equal variances) are clearly vi
 
 ## k-Means Clustering
 
-> Description of the clustering in addition to the regression or classification model: features used, number of clusters, interpretation of the clusters.
+In addition to the regression, the municipalities are grouped into types **only by their characteristics** (without the target variable), see [Notebook 05](notebooks/05_models_and_clustering.ipynb), section 6.
+
+- **Features (standardized):** share aged 20-29, log income, log population density, log overnight stays per inhabitant.
+- **Number of clusters:** k = 4, chosen with the silhouette score (highest value 0.275 for k = 3 to 8) and checked with the elbow plot.
+
+| Cluster | Municipalities | Share aged 20-29 | Median income (CHF) | Overnight stays per inh. | With restaurant | Density per 1,000 |
+| :----- | ----: | ----: | ----: | ----: | ----: | ----: |
+| Rural, touristic | 97 | 10.2 % | 54,043 | 51.3 | 32.0 % | 0.147 |
+| Suburban, young | 749 | 11.8 % | 57,411 | 0.3 | 11.2 % | 0.100 |
+| Rural | 680 | 9.0 % | 52,410 | 0.0 | 2.5 % | 0.023 |
+| Suburban, high income | 584 | 8.9 % | 71,658 | 0.1 | 4.5 % | 0.021 |
+
+The density differs significantly between the clusters (Kruskal-Wallis H = 133.5, p < 0.001; chi-square for "has restaurant" χ² = 131.1, p < 0.001). The clustering confirms the regression from a different angle: the **touristic** and the **young** municipalities have by far the densest vegan offering, while the **high-income** cluster has hardly more than the rural one (H2 not supported).
+
+<img src="figures/kmeans_clusters.png" alt="Map of the k-means clusters and density per cluster" width="900">
 
 ## GitHub Repository
 
