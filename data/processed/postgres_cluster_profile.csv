@@ -1,0 +1,5 @@
+cluster_label,municipalities,restaurants,density_per_1000,mean_share_20_29,median_income,mean_overnight_per_inh
+"rural, touristic",97,87,0.147,10.2,54043.0,51.3
+"suburban, young",749,565,0.1,11.8,57411.0,0.3
+rural,680,19,0.023,9.0,52410.0,0.0
+"suburban, high income",584,41,0.021,8.9,71658.0,0.1

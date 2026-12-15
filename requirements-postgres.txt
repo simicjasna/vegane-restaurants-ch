@@ -1,0 +1,7 @@
+# Environment for notebooks/06_postgresql_database.ipynb (Python 3.12)
+pgserver
+sqlalchemy
+psycopg[binary]
+pandas
+matplotlib
+ipykernel
