@@ -9,15 +9,15 @@ Status: `open` / `in progress` / `done`
 
 | No. | Requirement | Our plan | Evidence | Status |
 |---|---|---|---|---|
-| M1 | Data analytics project with module contents | Whole project | - | open |
-| M2 | Own data collection via web API/scraping (no ready-made main dataset) | OpenStreetMap via the Overpass API | `notebooks/01_vegan_restaurants_overpass.ipynb`, `data/raw/vegan_restaurants_ch_raw.json` (712 records, retrieved 12.11.2026) | done |
+| M1 | Data analytics project with module contents | Whole project | Notebooks 01-06, README | done |
+| M2 | Own data collection via web API/scraping (no ready-made main dataset) | OpenStreetMap via the Overpass API | `notebooks/01_vegan_restaurants_overpass.ipynb`, `data/raw/vegan_restaurants_ch_raw.json` (712 records, retrieved 12.11.2026), README chapter "Data Collection" | done |
 | M3 | At least two sources, integration step documented (keys, joins, inconsistencies, records lost/gained) | OSM restaurants + swisstopo boundaries + BFS (typology, STATPOP, HESTA) + ESTV income; mergers harmonized with the BFS correspondence table; records before/after logged | `notebooks/02_municipalities_and_assignment.ipynb`, `notebooks/03_municipality_features.ipynb`, `data/processed/integration_log.csv` (steps 1-12), README chapter "Data Preparation and Integration" | done (after running Notebook 03) |
 | M4 | SQLite database with SQL queries from Python | Tables `restaurants`, `municipalities`, joined view | `data/processed/vegan_project.db` (tables `restaurants`, `municipalities`, `integration_log`, `municipality_clusters`, view `municipality_summary`), SQL in Notebooks 02, 03, 04 and 05, README chapter "Data Storage" | done |
 | M5 | Extensive non-graphical and graphical EDA | Key figures, distributions, missing values, correlations, maps | `notebooks/04_eda_and_statistical_tests.ipynb` (sections 2 and 3), `figures/eda_*.png`, README chapter "Exploratory Data Analysis" | done |
 | M6 | Regression or classification, research question beyond pure prediction | OLS baseline, Poisson and negative binomial regression with offset; group comparison urban/intermediate/rural and language regions with all other variables held constant | `notebooks/05_models_and_clustering.ipynb` (sections 3 and 5), README chapter "Modeling and Evaluation" | done |
 | M7 | Model evaluation with suitable metrics | R², adjusted R², RMSE, residual analysis, train/test or cross-validation | Notebook 05 section 4: stratified train/test split, RMSE, MAE, R², AIC, McFadden pseudo-R², 5-fold CV, overdispersion test, residuals; `data/processed/model_comparison.csv`, `figures/model_diagnostics.png` | done |
-| M8 | Correct interpretation of results and metrics | Written interpretation per model, limitations (completeness of OSM, proxy for students) | README chapters "Statistical Tests" and "Modeling and Evaluation" (IRR, choice of model); Results and Discussion still open | in progress |
-| M9 | AI use documented (pros/cons, where it did not work) | Chapter "Use of AI" in the README, updated continuously (notes below) | README, chapter "Use of AI" | in progress |
+| M8 | Correct interpretation of results and metrics | Written interpretation per model, limitations (completeness of OSM, proxy for students) | README chapters "Statistical Tests", "Modeling and Evaluation" (IRR, choice of model), "Results and Discussion" (hypotheses table, limitations) | done |
+| M9 | AI use documented (pros/cons, where it did not work) | Chapter "Use of AI" in the README, updated continuously (notes below) | README, chapter "Use of AI" (tools, log of uses, advantages, disadvantages, what did not work) | done |
 | M10 | Material (data, notebooks) on Moodle | `materials_group_31.zip` | - | open |
 
 ## Additional Points (max. 6 points)
