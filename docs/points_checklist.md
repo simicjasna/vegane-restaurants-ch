@@ -11,7 +11,7 @@ Status: `open` / `in progress` / `done`
 |---|---|---|---|---|
 | M1 | Data analytics project with module contents | Whole project | - | open |
 | M2 | Own data collection via web API/scraping (no ready-made main dataset) | OpenStreetMap via the Overpass API | `notebooks/01_vegan_restaurants_overpass.ipynb`, `data/raw/vegan_restaurants_ch_raw.json` (712 records, retrieved 12.11.2026) | done |
-| M3 | At least two sources, integration step documented (keys, joins, inconsistencies, records lost/gained) | OSM restaurants + BFS municipality data (+ swisstopo boundaries); record the number of records before and after each join | `notebooks/02_municipalities_and_assignment.ipynb`, `data/processed/integration_log.csv` (BFS features age and income still missing) | in progress |
+| M3 | At least two sources, integration step documented (keys, joins, inconsistencies, records lost/gained) | OSM restaurants + swisstopo boundaries + BFS (typology, STATPOP, HESTA) + ESTV income; mergers harmonized with the BFS correspondence table; records before/after logged | `notebooks/02_municipalities_and_assignment.ipynb`, `notebooks/03_municipality_features.ipynb`, `data/processed/integration_log.csv` (steps 1-12), README chapter "Data Preparation and Integration" | done (after running Notebook 03) |
 | M4 | SQLite database with SQL queries from Python | Tables `restaurants`, `municipalities`, joined view | `data/processed/vegan_project.db`, SQL join in Notebook 02, section 5 | in progress |
 | M5 | Extensive non-graphical and graphical EDA | Key figures, distributions, missing values, correlations, maps | - | open |
 | M6 | Regression or classification, research question beyond pure prediction | Regression on the density per 1,000 inhabitants; comparison of urban and rural | - | open |
@@ -52,8 +52,8 @@ Deadline: 10 January 2027, 23:59 (Moodle says "11 January 2026" in one place, wh
 - [x] Integrated municipality boundaries and population (swisstopo), compared the set of municipalities with the BFS directory (2110 municipalities, 0 mismatches)
 - [x] Spatial join: 712 of 712 restaurants assigned to a municipality, first map created
 - [x] Switched code, files, branches and commits to English (convention in the README)
-- [ ] Obtain explanatory variables ourselves (preferably via code/API, document source and retrieval date): age (share aged 20-29), income, urban/rural typology
-- [ ] Document sources in the README: name, link, retrieval date, access (API or download), columns used
+- [x] Obtained explanatory variables via code/API (Notebook 03): share aged 20-29 (STATPOP), taxable income (ESTV), urban/rural typology and language region (BFS), hotel overnight stays (HESTA)
+- [x] Documented sources in the README (name, link, access, variables); retrieval date is printed in Notebook 03
 - [ ] Print retrieval date and OSM data status (`osm3s`) in Notebook 01
 - [ ] EDA (distributions, relationships, maps) and models (regression, count models, k-means, ANOVA, chi-square, correlation)
 - [ ] Set up the PostgreSQL variant (Docker)
