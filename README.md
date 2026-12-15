@@ -105,7 +105,7 @@ The complete plan with backlog, sprint overview and burndown chart is in the Exc
 | S0 | 20.10.-02.11.2026 | Project idea, research question, repository and README structure | 5 | done |
 | S1 | 03.11.-16.11.2026 | Restaurants via Overpass API, municipalities, spatial join, SQLite | 15 | done |
 | S2 | 17.11.-01.12.2026 | Concept presentation (01.12.2026) | 8 | done |
-| S3 | 02.12.-15.12.2026 | Features (BFS, ESTV), EDA and tests, models, k-means, PostgreSQL, README results and AI chapter | 51 | done |
+| S3 | 02.12.-15.12.2026 | Features (BFS, ESTV), EDA and tests, models, k-means, PostgreSQL, robustness checks, README results and AI chapter | 57 | done |
 | S4 | 16.12.-29.12.2026 | Final presentation with appendix of evidence, speaking script, rehearsal | 14 | open |
 | S5 | 30.12.2026-10.01.2027 | Video recording, materials ZIP, submission on Moodle | 8 | open |
 
@@ -200,7 +200,7 @@ out center tags;
 
 For buildings (ways) and relations, `out center` returns the centre point, so every entry has one coordinate. The request is sent with a user agent and retried on a second Overpass server if the first one is overloaded.
 
-**Result (retrieved on 12.11.2026).**
+**Result (retrieved on 12.11.2026).** The data status is printed at the end of Notebook 01; future retrievals store the time in the raw file (`retrieved_at`).
 
 | Key figure | Value |
 | :----- | ----: |
@@ -345,7 +345,7 @@ Train/test split 70/30, **stratified** by "has a restaurant" (111 and 47 municip
 | :----- | :----- | ----: | :----: | ----: | :----- |
 | H1 | Share aged 20-29 (+1 percentage point) | 1.19 | 1.10-1.30 | < 0.001 | supported |
 | H2 | Log income (+1 log unit) | 1.07 | 0.48-2.38 | 0.874 | not supported |
-| H3 | Urban vs. rural | 1.59 | 1.02-2.47 | 0.041 | supported |
+| H3 | Urban vs. rural | 1.59 | 1.02-2.47 | 0.041 | supported, but sensitive (see robustness checks) |
 | H3 | Intermediate vs. rural | 0.75 | 0.42-1.36 | 0.345 | no difference |
 | H4 | Log(1 + overnight stays per inhabitant) (+1 log unit) | 1.80 | 1.61-2.00 | < 0.001 | supported |
 | Control | French- vs. German-speaking | 0.45 | 0.30-0.67 | < 0.001 | |
@@ -366,6 +366,31 @@ The research question is explanatory: the models compare **groups** of municipal
 - In the EDA, rural municipalities had the highest mean density. Once tourism is controlled for, **urban municipalities have a significantly higher density than rural ones** (IRR 1.59). The high rural values are therefore explained by tourism (H4), not by the rural character.
 - **French-speaking municipalities** have less than half the density of comparable German-speaking municipalities (IRR 0.45). The difference already seen in the EDA (pooled density 0.046 vs. 0.092) therefore remains when age structure, income, type and tourism are held constant; it is not explained by these characteristics.
 
+### Robustness checks
+
+In [Notebook 07](notebooks/07_robustness_and_vegan_only.ipynb) the final model is estimated again under six specifications, to check whether the conclusions depend on single decisions.
+
+| Effect (IRR, * = p < 0.05) | A Baseline | B Without Zurich | C Without 10 largest | D Population ≥ 1,000 | E Tourism as dummy | F Poisson, SE clustered by canton |
+| :----- | ----: | ----: | ----: | ----: | ----: | ----: |
+| H1 share aged 20-29 | 1.19* | 1.18* | 1.16* | 1.22* | 1.23* | 1.27* |
+| H2 log income | 1.07 | 1.01 | 1.05 | 1.22 | 1.34 | 2.08* |
+| H3 urban vs. rural | 1.59* | 1.58* | 1.48 | 1.98* | 0.87 | 1.69* |
+| H4 log overnight stays | 1.80* | 1.79* | 1.76* | 1.89* | (dummy: 4.59*) | 1.73* |
+| French vs. German | 0.45* | 0.46* | 0.48* | 0.45* | 0.39* | 0.38* |
+
+- **H1 and H4 are robust:** significant with almost the same size in all six specifications.
+- **H2:** not significant in all five negative binomial specifications. Only the Poisson model (F), which gives the large cities more weight, finds an income effect. "Not supported" therefore holds for the preferred model, with this caveat.
+- **H3 is sensitive:** without the 10 largest cities or with tourism as a dummy, the urban effect is no longer significant. It is mainly carried by the large cities.
+
+<img src="figures/robustness_coefficients.png" alt="IRR with confidence intervals of H1 to H4 in six specifications" width="900">
+
+### Purely vegan restaurants
+
+The 31 purely vegan restaurants are analyzed separately (Notebook 07, section 3):
+- All 31 are in **urban** municipalities (13 municipalities, 12 of them in Zurich), compared with 90 % of the restaurants with vegan options. Because only 67 restaurants lie outside urban municipalities, the difference is not significant (Fisher's exact test, p = 0.11).
+- A logistic regression on restaurant level shows that a vegan restaurant is more likely to be **purely vegan in densely populated municipalities** (odds ratio 1.65 per log unit of population density, p = 0.02).
+- The final model estimated only for the restaurants with vegan options gives almost identical IRRs. The main results therefore describe mostly the restaurants with vegan options (96 % of all entries).
+
 # Additional Requirements
 
 The additional requirements make extra points possible. For each additional requirement, we document how it was implemented.
@@ -379,6 +404,7 @@ The following elements go beyond the content of the lectures and exercises:
 - **Five sources collected via APIs**: Overpass API (OpenStreetMap), BFS REST API (commune register), BFS STAT-TAB PxWeb API (STATPOP and HESTA, with metadata-based selection of the values), plus the ESTV tax statistics.
 - **Robust statistics** where the assumptions of the classic tests are violated: Welch ANOVA, Kruskal-Wallis test and Tukey post-hoc test in addition to the ANOVA ([Notebook 04](notebooks/04_eda_and_statistical_tests.ipynb)).
 - **Effect plots** that translate the coefficients into predicted densities for a typical municipality.
+- **Robustness checks** in six specifications (without the largest cities, different tourism measure, clustered standard errors) and a **separate analysis of the purely vegan restaurants** with Fisher's exact test and logistic regression ([Notebook 07](notebooks/07_robustness_and_vegan_only.ipynb)).
 
 ## PostgreSQL Database
 
@@ -491,13 +517,13 @@ All code, data and documentation are in the public repository **https://github.c
 
 | Folder | Content |
 | :----- | :----- |
-| [`notebooks/`](notebooks) | Six notebooks in the order of the analysis: 01 data collection, 02 municipalities and spatial join, 03 features and integration, 04 EDA and tests, 05 models and k-means, 06 PostgreSQL |
+| [`notebooks/`](notebooks) | Seven notebooks in the order of the analysis: 01 data collection, 02 municipalities and spatial join, 03 features and integration, 04 EDA and tests, 05 models and k-means, 06 PostgreSQL, 07 robustness checks and purely vegan restaurants |
 | [`data/raw/`](data/raw) | Raw data as retrieved (OpenStreetMap, BFS, ESTV, swisstopo) |
 | [`data/processed/`](data/processed) | Cleaned tables, SQLite database, GeoPackage, integration log and result tables |
 | [`figures/`](figures) | All figures of the notebooks |
 | [`docs/`](docs) | Presentation, title animation, points checklist |
 
-**Reproducibility.** The notebooks are run in order 01 to 06. Packages: [`requirements.txt`](requirements.txt) (notebooks 01 to 05) and [`requirements-postgres.txt`](requirements-postgres.txt) (notebook 06, Python 3.12). The work is organized with branches and pull requests as described in the chapter [Git Structure](#git-structure).
+**Reproducibility.** The notebooks are run in order 01 to 07. Packages: [`requirements.txt`](requirements.txt) (notebooks 01 to 05 and 07) and [`requirements-postgres.txt`](requirements-postgres.txt) (notebook 06, Python 3.12). The work is organized with branches and pull requests as described in the chapter [Git Structure](#git-structure).
 
 # Results and Discussion
 
@@ -512,26 +538,28 @@ All code, data and documentation are in the public repository **https://github.c
 | Hypothesis | Expected | Test without control (Notebook 04) | Model with all variables (Notebook 05) | Result |
 | :----- | :----- | :----- | :----- | :----- |
 | H1 young adults | more young adults → higher density | Spearman ρ = 0.18, p < 0.001 | IRR 1.19 per percentage point, p < 0.001 | **supported** |
-| H2 income | higher income → higher density | ρ = −0.01, p = 0.79 | IRR 1.07, p = 0.87 | **not supported** |
-| H3 urban vs. rural | urban higher than rural | ANOVA p = 0.035, Welch p = 0.009; χ² = 170.4, V = 0.28 | urban vs. rural IRR 1.59, p = 0.04 | **supported** |
+| H2 income | higher income → higher density | ρ = −0.01, p = 0.79 | IRR 1.07, p = 0.87 (significant only in one Poisson variant) | **not supported** |
+| H3 urban vs. rural | urban higher than rural | ANOVA p = 0.035, Welch p = 0.009; χ² = 170.4, V = 0.28 | urban vs. rural IRR 1.59, p = 0.04; not significant without the 10 largest cities | **partly supported** (large cities) |
 | H4 tourism | overnight stays explain resort outliers | ρ = 0.42, p < 0.001 | IRR 1.80 per log unit, p < 0.001 (strongest effect) | **supported** |
 
 **Models.** Both count models predict clearly better than the linear baseline (RMSE on the test set: OLS 6.19, Poisson 4.16, negative binomial 4.81; OLS explains almost nothing, adjusted R² = 0.007). The data shows overdispersion (LR test p < 0.001), so the negative binomial model is used for the interpretation.
 
 **k-means.** The four clusters confirm the model: "rural, touristic" (0.147 per 1,000) and "suburban, young" (0.100) have the densest offering, "suburban, high income" (0.021) hardly more than "rural" (0.023).
 
-**PostgreSQL queries.** By canton, Basel-Stadt (0.25) and Zurich (0.16) have the highest density among the large cantons. All 31 purely vegan restaurants are in urban municipalities.
+**PostgreSQL queries.** By canton, Basel-Stadt (0.25) and Zurich (0.16) have the highest density among the large cantons.
+
+**Robustness and purely vegan restaurants.** H1 and H4 hold in all six model specifications, the urban effect (H3) depends on the large cities. All 31 purely vegan restaurants are in urban municipalities, more likely where the population density is high.
 
 ## Discussion
 
-**Answer to the research question.** The density of vegan restaurants is mainly explained by **tourism**, the **share of young adults** and the **urban character** of a municipality. Income has no effect once these characteristics are held constant. This matches our expectation from the concept presentation ("urbanity, age structure and tourism explain most differences; income matters less").
+**Answer to the research question.** The density of vegan restaurants is mainly explained by **tourism** and the **share of young adults**; both effects are robust. The **urban character** also matters, but mainly in the form of the large cities. Income has no effect once these characteristics are held constant. This matches our expectation from the concept presentation ("urbanity, age structure and tourism explain most differences; income matters less").
 
 **What surprised us.**
 - In the simple group comparison, *rural* municipalities had the highest mean density. The model shows that this comes from a few small tourist resorts (e.g. Zermatt, Grindelwald, Flims). With tourism held constant, urban municipalities have a 59 % higher density than rural ones.
 - *Intermediate* municipalities (agglomeration) do not differ from rural ones, although they are more densely populated. The offering is concentrated in the city centres themselves.
 - **French-speaking** municipalities have less than half the density of comparable German-speaking municipalities (IRR 0.45). Our variables do not explain this. Possible reasons are cultural differences in eating out or a different mapping intensity in OpenStreetMap; we cannot distinguish between them with our data.
 
-**Quality of the models.** The models explain the differences only partly (McFadden pseudo-R² = 0.14). The RMSE is driven by a few large cities: Zurich is in the test set with 190 restaurants and is predicted with 78 to 95. The effects are clear and stable, but exact predictions for single municipalities are not possible.
+**Quality of the models.** The models explain the differences only partly (McFadden pseudo-R² = 0.14). The RMSE is driven by a few large cities: Zurich is in the test set with 190 restaurants and is predicted with 78 to 95. The effects of H1 and H4 are stable across six specifications (Notebook 07), but exact predictions for single municipalities are not possible.
 
 **Limitations.**
 1. **Completeness of OpenStreetMap.** The data shows the *mapped* offering. Vegan tags are entered by volunteers and are probably more complete in cities. This could make the urban effect look larger than it is.
@@ -542,14 +570,14 @@ All code, data and documentation are in the public repository **https://github.c
 
 # Conclusions
 
-**Answer to the research question.** Three characteristics of a municipality explain where vegan restaurants are: **tourism** (strongest effect), the **share of young adults** and the **urban character**. Income does not play a role. Three of our four hypotheses are supported (H1, H3, H4), H2 is not.
+**Answer to the research question.** Two characteristics of a municipality robustly explain where vegan restaurants are: **tourism** (strongest effect) and the **share of young adults**. In addition, the **large cities** have a higher density than rural municipalities with the same characteristics. Income does not play a role. H1 and H4 are supported, H3 partly (large cities), H2 is not supported. Purely vegan restaurants exist only in urban municipalities.
 
 **For the target groups from the introduction:**
 - **Founders** find the densest demand in cities with many young adults and in tourist resorts. Wealthy suburban municipalities are not a promising location on their own.
 - **Municipalities** can compare their offering with similar municipalities (same cluster or same type) instead of with the large cities.
 - **Consumers** find the largest choice in the city centres of Zurich, Basel, Bern, Geneva and Lausanne and in the big tourist resorts.
 
-**What we learned.** A simple group comparison can be misleading: rural municipalities seemed to have the highest density until tourism was taken into account. For counts with many zeros, a count model with population as offset is clearly better than a linear regression on the density.
+**What we learned.** A simple group comparison can be misleading: rural municipalities seemed to have the highest density until tourism was taken into account. For counts with many zeros, a count model with population as offset is clearly better than a linear regression on the density. Robustness checks are worth the effort: they showed us which result is solid (tourism, young adults) and which one depends on a few large cities (urban effect).
 
 **Next steps.**
 - Check the completeness of OpenStreetMap with a second source (e.g. HappyCow or Google Places) for a sample of municipalities.
@@ -624,6 +652,7 @@ The grading focuses on whether we can explain and justify our data, methods and 
 | Why pooled density instead of the mean density per group? | Pooled density (sum of restaurants / sum of population) weights each municipality by its size. The plain mean gives very small municipalities too much weight. |
 | How did you handle municipal mergers? | With the official BFS correspondence table, the counts of old municipalities were summed first, and the shares were calculated afterwards. |
 | How was k chosen in k-means? | With the silhouette score (highest value for k = 4 among k = 3 to 8), checked with the elbow plot. |
+| How robust are the results? | Tourism and young adults are significant in all six specifications (without Zurich, without the 10 largest cities, without small municipalities, other tourism measure, Poisson with clustered SE). The urban effect is not significant without the 10 largest cities, so we call H3 only partly supported. |
 | What are the main limitations? | OpenStreetMap is incomplete (probably more in rural areas), the share aged 20 to 29 is only a proxy for students, the density counts only residents, and the results show associations, not causes. |
 
 # Appendix

@@ -24,7 +24,7 @@ Status: `open` / `in progress` / `done`
 
 | No. | Additional criterion | Our plan | Evidence | Status |
 |---|---|---|---|---|
-| B1 | Creativity (beyond lectures and exercises) | Count models (Poisson / negative binomial with log population as offset) alongside OLS; separate analysis of "purely vegan" and "with vegan options"; comparison of urban and rural | Notebook 05 (count models, overdispersion test, effect plots), Notebook 03 (merger harmonization, PxWeb API), README chapter "Creativity of the Implementation" | done |
+| B1 | Creativity (beyond lectures and exercises) | Count models (Poisson / negative binomial with log population as offset) alongside OLS; separate analysis of "purely vegan" and "with vegan options"; comparison of urban and rural | Notebook 05 (count models, overdispersion test, effect plots), Notebook 07 (robustness checks, purely vegan vs. with options), Notebook 03 (merger harmonization, PxWeb API), README chapter "Creativity of the Implementation" | done |
 | B2 | PostgreSQL (or similar, not SQLite) with joins and aggregations from Python | Load the same tables into PostgreSQL (Docker, see course material), joins and aggregations via Python | `notebooks/06_postgresql_database.ipynb` (PostgreSQL 16 via `pgserver`, foreign keys, 6 queries with JOIN, GROUP BY, FILTER, CTE, window function, percentile_cont), `figures/postgres_density_by_canton.png`, README chapter "PostgreSQL Database" | done |
 | B3 | Geodata integrated and visualized | Spatial join of restaurants to municipalities, choropleth map of the density, point map | Notebook 02 (spatial join), Notebook 04 section 3.6, `figures/map_density_overview.png`, `figures/eda_maps.png`, README chapter "Geographic Data" | done |
 | B4 | Chi-square test, ANOVA or correlation (each with p-value) | ANOVA: density by municipality type; chi-square: municipality type x "has vegan restaurants"; Spearman correlation: density against features | Notebook 04 section 4, `data/processed/statistical_tests_summary.csv`, README chapter "Statistical Tests" | done |
@@ -54,7 +54,7 @@ Deadline: 10 January 2027, 23:59 (Moodle says "11 January 2026" in one place, wh
 - [x] Switched code, files, branches and commits to English (convention in the README)
 - [x] Obtained explanatory variables via code/API (Notebook 03): share aged 20-29 (STATPOP), taxable income (ESTV), urban/rural typology and language region (BFS), hotel overnight stays (HESTA)
 - [x] Documented sources in the README (name, link, access, variables); retrieval date is printed in Notebook 03
-- [ ] Print retrieval date and OSM data status (`osm3s`) in Notebook 01
+- [x] Print retrieval date and OSM data status in Notebook 01
 - [x] EDA (distributions, relationships, maps) and models (regression, count models, k-means, ANOVA, chi-square, correlation)
 - [x] Set up the PostgreSQL variant (`pgserver` instead of Docker, Notebook 06)
 - [ ] Slides for the concept presentation (slides 5 to 8 with real numbers from `integration_log.csv` and the map)
