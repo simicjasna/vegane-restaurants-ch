@@ -1,6 +1,6 @@
 # Density of Vegan Restaurants in Swiss Political Municipalities
 
-<img src="docs/title-image.png" alt="Map of Switzerland with vegan restaurants and a close-up of a municipality" width="80%">
+<img src="docs/title-animation.gif" alt="Animated dot map of Switzerland: the 712 vegan restaurants appear on the map" width="100%">
 
 Project in the module **Data Analytics** (Bachelor Business Information Technology, ZHAW).
 
@@ -8,6 +8,7 @@ Project in the module **Data Analytics** (Bachelor Business Information Technolo
 | :----- | :----- |
 | **Group** | 31 |
 | **Students** | Jasna Simic, Marija Radovanovic, Jaden Fisch |
+| **Presentation** | [Concept presentation, 01.12.2026 (PDF)](docs/presentation/presentation_group_31_concept.pdf) |
 
 # Table of Contents
 - [Introduction](#introduction)
@@ -34,6 +35,7 @@ Project in the module **Data Analytics** (Bachelor Business Information Technolo
 - [Conclusions](#conclusions)
 - [Use of AI](#use-of-ai)
 - [Appendix](#appendix)
+    - [Presentations](#presentations)
     - [References](#references)
 
 # Introduction
@@ -200,7 +202,22 @@ Every step is logged with the number of records before and after (file [`integra
 
 ## Data Storage
 
-> Description of the SQLite database (tables, schema, relations) and of the SQL queries from Python. With references to the relevant code locations.
+All data of the project is stored in the SQLite database [`data/processed/vegan_project.db`](data/processed/vegan_project.db). The notebooks write to it and read from it with SQL via Python (`sqlite3` and `pandas.read_sql`). The geometries are stored separately in the GeoPackage [`municipalities_2026.gpkg`](data/processed/municipalities_2026.gpkg), because SQLite has no geometry type.
+
+| Table / view | Rows | Key | Content | Written in |
+| :----- | ----: | :----- | :----- | :----- |
+| `restaurants` | 712 | `osm_type`, `osm_id`; `bfs_number` → `municipalities` | Vegan restaurants from OpenStreetMap with coordinates and assigned municipality | [01](notebooks/01_vegan_restaurants_overpass.ipynb), [02](notebooks/02_municipalities_and_assignment.ipynb) |
+| `municipalities` | 2,110 | `bfs_number` | Municipalities with population, restaurant counts and all features | [02](notebooks/02_municipalities_and_assignment.ipynb), [03](notebooks/03_municipality_features.ipynb) |
+| `integration_log` | 39 | `step` | Number of records before and after each integration step | [02](notebooks/02_municipalities_and_assignment.ipynb), [03](notebooks/03_municipality_features.ipynb) |
+| `municipality_clusters` | 2,110 | `bfs_number` → `municipalities` | k-means cluster of each municipality | [05](notebooks/05_models_and_clustering.ipynb) |
+| View `municipality_summary` | 3 | | Municipalities, population, restaurants and pooled density per urban-rural type (`GROUP BY`) | [03](notebooks/03_municipality_features.ipynb) |
+
+SQL queries from Python:
+- **Notebook 02, section 5:** `JOIN` of `restaurants` and `municipalities` and count per municipality.
+- **Notebook 03:** creates the view `municipality_summary` with `GROUP BY` and `SUM`.
+- **Notebooks 04 and 05:** load the analysis data with `SELECT ... FROM municipalities`; Notebook 05 checks the clusters with a `JOIN` of `municipality_clusters` and `municipalities` and an aggregation per cluster.
+
+In addition, the same data is loaded into a PostgreSQL database (chapter [PostgreSQL Database](#postgresql-database)).
 
 ## Exploratory Data Analysis
 
@@ -311,7 +328,46 @@ The following elements go beyond the content of the lectures and exercises:
 
 ## PostgreSQL Database
 
-> Description of the use of a PostgreSQL or similar database (not SQLite) with SQL joins and aggregations from Python. With references to the relevant code locations.
+In [Notebook 06](notebooks/06_postgresql_database.ipynb) the data is loaded into a **PostgreSQL 16** database and analyzed with SQL joins and aggregations from Python (`SQLAlchemy`, `psycopg`, `pandas.read_sql`).
+
+**Setup without Docker.** Docker is not available on our laptops. We therefore use the Python package [`pgserver`](https://github.com/orm011/pgserver), which contains the official PostgreSQL server binaries and starts a local server without installation or admin rights. The database files are stored outside the OneDrive folder. If the environment variable `DATABASE_URL` is set, the notebook connects to an existing PostgreSQL server instead (e.g. in Docker). Because `pgserver` is only available for Python 3.12 on Windows, the notebook has its own environment:
+
+```
+uv venv .venv-pg --python 3.12
+uv pip install --python .venv-pg -r requirements-postgres.txt
+```
+
+**Schema.** Unlike in SQLite, the foreign keys are enforced by PostgreSQL (a test insert of a restaurant with a non-existing municipality is rejected).
+
+| Table | Rows | Primary key | Foreign key |
+| :----- | ----: | :----- | :----- |
+| `cantons` | 26 | `canton_nr` | |
+| `municipalities` | 2,110 | `bfs_number` | `canton_nr` → `cantons` |
+| `restaurants` | 712 | `osm_type`, `osm_id` | `bfs_number` → `municipalities` |
+| `municipality_clusters` | 2,110 | `bfs_number` | `bfs_number` → `municipalities` |
+| View `v_restaurants_full` | 712 | | joins restaurants, municipalities and cantons |
+
+**Queries (joins and aggregations).**
+
+| No. | Question | SQL elements |
+| :----- | :----- | :----- |
+| 4.1 | Density per canton | `JOIN`, `GROUP BY`, `SUM`, `COUNT`, `AVG` |
+| 4.2 | Density by urban-rural type and language region | `GROUP BY` on two columns, `COUNT(*) FILTER (WHERE ...)` |
+| 4.3 | Share of purely vegan restaurants by type | View with two joins, `CASE` |
+| 4.4 | Municipality with the highest density in each canton | `WITH` (CTE), window function `RANK() OVER (PARTITION BY ...)` |
+| 4.5 | Profile of the k-means clusters | `JOIN`, median with `percentile_cont` |
+| 4.6 | Share of the 10 municipalities with most restaurants | Subquery |
+
+Selected results:
+- **Cantons:** the highest pooled density is in Appenzell Innerrhoden (0.30 per 1,000; only 5 restaurants), Basel-Stadt (0.25) and Zurich (0.16, 255 restaurants); the lowest in Basel-Landschaft (0.01).
+- **Type and language region:** urban municipalities have the highest density in every language region (German 0.127, Italian 0.068, French 0.067).
+- **Purely vegan restaurants:** all 31 are in urban municipalities (4.8 % of the urban restaurants).
+- **Highest density per canton:** mostly tourist resorts (Morschach, Flims, Grindelwald, Zermatt), which confirms H4.
+- **Consistency check:** the same aggregation gives identical results in SQLite and PostgreSQL.
+
+<img src="figures/postgres_density_by_canton.png" alt="Density of vegan restaurants per canton" width="700">
+
+Results: [`postgres_density_by_canton.csv`](data/processed/postgres_density_by_canton.csv), [`postgres_cluster_profile.csv`](data/processed/postgres_cluster_profile.csv).
 
 ## Geographic Data
 
@@ -392,6 +448,14 @@ The density differs significantly between the clusters (Kruskal-Wallis H = 133.5
 > Reflection on the use of AI for code and presentation: which tools were used for which tasks, which advantages and disadvantages were found, and where it did not work with the help of AI.
 
 # Appendix
+
+## Presentations
+
+| Presentation | Date | File |
+| :----- | :----- | :----- |
+| Project concept (background, research question, data, methods, hypotheses, limitations) | 01.12.2026 | [presentation_group_31_concept.pdf](docs/presentation/presentation_group_31_concept.pdf) |
+
+The title animation at the top of this README is generated from our data: each green dot marks real restaurant locations (OpenStreetMap), and its size grows with the number of restaurants nearby.
 
 ## References
 
