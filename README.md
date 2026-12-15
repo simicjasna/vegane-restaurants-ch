@@ -160,7 +160,39 @@ This chapter records the technical foundation of our investigation. It follows t
 
 ## Data Collection
 
-> Description of how the data is collected by ourselves (web scraping and/or web API): which interface, which query, which scope. Ready-made datasets (e.g. from Kaggle) do not count as a primary source. With references to the relevant code locations.
+The main dataset, the vegan restaurants, is collected by ourselves from **OpenStreetMap via the Overpass API** ([Notebook 01](notebooks/01_vegan_restaurants_overpass.ipynb)). No ready-made dataset is used for it.
+
+**Query.** The query covers the whole area of Switzerland (`ISO3166-1 = CH`) and returns all nodes, ways and relations (`nwr`) that
+- are a restaurant, café or fast-food place (`amenity = restaurant | cafe | fast_food`) **and**
+- are tagged as vegan, either with `diet:vegan = yes | only` or with `vegan` in the `cuisine` tag.
+
+```
+[out:json][timeout:180];
+area["ISO3166-1"="CH"][admin_level=2]->.ch;
+(
+  nwr["amenity"~"^(restaurant|cafe|fast_food)$"]["diet:vegan"~"^(yes|only)$"](area.ch);
+  nwr["amenity"~"^(restaurant|cafe|fast_food)$"]["cuisine"~"vegan"](area.ch);
+);
+out center tags;
+```
+
+For buildings (ways) and relations, `out center` returns the centre point, so every entry has one coordinate. The request is sent with a user agent and retried on a second Overpass server if the first one is overloaded.
+
+**Result (retrieved on 12.11.2026).**
+
+| Key figure | Value |
+| :----- | ----: |
+| Records | 712 (659 nodes, 51 ways, 2 relations) |
+| Restaurants / fast food / cafés | 465 / 162 / 85 |
+| Purely vegan (`diet:vegan = only` or `cuisine = vegan`) | 31 |
+| With vegan options (`diet:vegan = yes`) | 681 |
+| Entries without a place name (`addr:city`) | 36.5 % |
+
+Because more than a third of the entries have no place name, the restaurants are assigned to municipalities by their coordinates (spatial join, see next chapter), not by the place name.
+
+The raw response is saved unchanged as [`vegan_restaurants_ch_raw.json`](data/raw/vegan_restaurants_ch_raw.json), the cleaned table as [`vegan_restaurants_ch.csv`](data/processed/vegan_restaurants_ch.csv) and as table `restaurants` in SQLite.
+
+**Further sources collected via code.** The explanatory variables are also retrieved with code from official interfaces ([Notebook 03](notebooks/03_municipality_features.ipynb)): the BFS REST API of the commune register (typology, language region, municipal mergers), the BFS STAT-TAB PxWeb API (STATPOP age structure, HESTA overnight stays) and the ESTV tax statistics (download of the Excel file). They are described in the next chapter.
 
 ## Data Preparation and Integration
 
@@ -433,19 +465,114 @@ The density differs significantly between the clusters (Kruskal-Wallis H = 133.5
 
 ## GitHub Repository
 
-> Link to the public GitHub repository with the code: https://github.com/simicjasna/vegane-restaurants-ch. The URL must also be given in the presentation.
+All code, data and documentation are in the public repository **https://github.com/simicjasna/vegane-restaurants-ch**. The URL is also given in the presentation.
+
+| Folder | Content |
+| :----- | :----- |
+| [`notebooks/`](notebooks) | Six notebooks in the order of the analysis: 01 data collection, 02 municipalities and spatial join, 03 features and integration, 04 EDA and tests, 05 models and k-means, 06 PostgreSQL |
+| [`data/raw/`](data/raw) | Raw data as retrieved (OpenStreetMap, BFS, ESTV, swisstopo) |
+| [`data/processed/`](data/processed) | Cleaned tables, SQLite database, GeoPackage, integration log and result tables |
+| [`figures/`](figures) | All figures of the notebooks |
+| [`docs/`](docs) | Presentation, title animation, points checklist |
+
+**Reproducibility.** The notebooks are run in order 01 to 06. Packages: [`requirements.txt`](requirements.txt) (notebooks 01 to 05) and [`requirements-postgres.txt`](requirements-postgres.txt) (notebook 06, Python 3.12). The work is organized with branches and pull requests as described in the chapter [Git Structure](#git-structure).
 
 # Results and Discussion
 
-> Presentation of the results of the data integration, the EDA and the models including interpretation of the metrics. In the discussion the results are put into context: relation to the research question and to the expected results as well as limitations of the analysis.
+## Results
+
+**Data integration.** All 712 restaurants were assigned to one of the 2,110 municipalities (status 2026). Thanks to the harmonization of municipal mergers, all explanatory variables are available for every municipality (0 missing values).
+
+**Distribution.** The vegan offering is very concentrated: only 158 municipalities (7.5 %) have at least one vegan restaurant, and the 10 municipalities with the most restaurants hold 60.8 % of all entries (Zurich alone 190). 92.5 % of the municipalities have none. This shape is why we used count models instead of a linear regression.
+
+**Hypotheses.** The table summarizes the tests (Notebook 04) and the final negative binomial model (Notebook 05).
+
+| Hypothesis | Expected | Test without control (Notebook 04) | Model with all variables (Notebook 05) | Result |
+| :----- | :----- | :----- | :----- | :----- |
+| H1 young adults | more young adults → higher density | Spearman ρ = 0.18, p < 0.001 | IRR 1.19 per percentage point, p < 0.001 | **supported** |
+| H2 income | higher income → higher density | ρ = −0.01, p = 0.79 | IRR 1.07, p = 0.87 | **not supported** |
+| H3 urban vs. rural | urban higher than rural | ANOVA p = 0.035, Welch p = 0.009; χ² = 170.4, V = 0.28 | urban vs. rural IRR 1.59, p = 0.04 | **supported** |
+| H4 tourism | overnight stays explain resort outliers | ρ = 0.42, p < 0.001 | IRR 1.80 per log unit, p < 0.001 (strongest effect) | **supported** |
+
+**Models.** Both count models predict clearly better than the linear baseline (RMSE on the test set: OLS 6.19, Poisson 4.16, negative binomial 4.81; OLS explains almost nothing, adjusted R² = 0.007). The data shows overdispersion (LR test p < 0.001), so the negative binomial model is used for the interpretation.
+
+**k-means.** The four clusters confirm the model: "rural, touristic" (0.147 per 1,000) and "suburban, young" (0.100) have the densest offering, "suburban, high income" (0.021) hardly more than "rural" (0.023).
+
+**PostgreSQL queries.** By canton, Basel-Stadt (0.25) and Zurich (0.16) have the highest density among the large cantons. All 31 purely vegan restaurants are in urban municipalities.
+
+## Discussion
+
+**Answer to the research question.** The density of vegan restaurants is mainly explained by **tourism**, the **share of young adults** and the **urban character** of a municipality. Income has no effect once these characteristics are held constant. This matches our expectation from the concept presentation ("urbanity, age structure and tourism explain most differences; income matters less").
+
+**What surprised us.**
+- In the simple group comparison, *rural* municipalities had the highest mean density. The model shows that this comes from a few small tourist resorts (e.g. Zermatt, Grindelwald, Flims). With tourism held constant, urban municipalities have a 59 % higher density than rural ones.
+- *Intermediate* municipalities (agglomeration) do not differ from rural ones, although they are more densely populated. The offering is concentrated in the city centres themselves.
+- **French-speaking** municipalities have less than half the density of comparable German-speaking municipalities (IRR 0.45). Our variables do not explain this. Possible reasons are cultural differences in eating out or a different mapping intensity in OpenStreetMap; we cannot distinguish between them with our data.
+
+**Quality of the models.** The models explain the differences only partly (McFadden pseudo-R² = 0.14). The RMSE is driven by a few large cities: Zurich is in the test set with 190 restaurants and is predicted with 78 to 95. The effects are clear and stable, but exact predictions for single municipalities are not possible.
+
+**Limitations.**
+1. **Completeness of OpenStreetMap.** The data shows the *mapped* offering. Vegan tags are entered by volunteers and are probably more complete in cities. This could make the urban effect look larger than it is.
+2. **Proxy variables.** The share aged 20 to 29 stands for students and young adults; there are no student numbers per municipality. Hotel overnight stays only cover 185 municipalities and no holiday apartments.
+3. **Residents only.** The density counts residents, but commuters and day tourists also eat out. Municipalities with many jobs (e.g. city centres) therefore look denser than their own population would suggest.
+4. **Association, not causation.** The data is a snapshot of municipalities. It shows relationships between characteristics and the offering, not what causes it, and it says nothing about individual people (ecological fallacy).
+5. **Different reference years.** Restaurants 2026, population latest available year, income 2022. Since these characteristics change slowly, we do not expect a large effect.
 
 # Conclusions
 
-> Answer to the research question in a few sentences, conclusion of the project and possible next steps.
+**Answer to the research question.** Three characteristics of a municipality explain where vegan restaurants are: **tourism** (strongest effect), the **share of young adults** and the **urban character**. Income does not play a role. Three of our four hypotheses are supported (H1, H3, H4), H2 is not.
+
+**For the target groups from the introduction:**
+- **Founders** find the densest demand in cities with many young adults and in tourist resorts. Wealthy suburban municipalities are not a promising location on their own.
+- **Municipalities** can compare their offering with similar municipalities (same cluster or same type) instead of with the large cities.
+- **Consumers** find the largest choice in the city centres of Zurich, Basel, Bern, Geneva and Lausanne and in the big tourist resorts.
+
+**What we learned.** A simple group comparison can be misleading: rural municipalities seemed to have the highest density until tourism was taken into account. For counts with many zeros, a count model with population as offset is clearly better than a linear regression on the density.
+
+**Next steps.**
+- Check the completeness of OpenStreetMap with a second source (e.g. HappyCow or Google Places) for a sample of municipalities.
+- Add commuter flows and holiday apartments, so that not only residents are counted.
+- Investigate the difference between the language regions, for example with data on eating habits.
+- Repeat the retrieval later to see how the offering develops over time.
 
 # Use of AI
 
-> Reflection on the use of AI for code and presentation: which tools were used for which tasks, which advantages and disadvantages were found, and where it did not work with the help of AI.
+**Our rule:** the ideas, the decisions and the responsibility are ours. AI is a support. Nothing is taken over without checking: we run all code ourselves, compare the numbers with the sources and correct the output.
+
+## Tools and tasks
+
+| Tool | Tasks |
+| :----- | :----- |
+| Claude (Anthropic), in the Claude app | Feedback on the project idea, drafts of notebooks and SQL queries, explanation of statistical methods, translation of code and documentation into English, drafts of README chapters, slide design and speaking script |
+
+## Log of important uses
+
+| Date | Task | What worked | What did not work / what we had to correct |
+| :----- | :----- | :----- | :----- |
+| 25.10.2026 | Evaluation of the project idea, draft of the Overpass query (Notebook 01) | Useful query covering all of Switzerland | The AI could not run the notebook; we had to test it in our own environment |
+| 10.11.2026 | Notebook 02 (boundaries, spatial join, SQLite) | Spatial join ran on the first attempt (712 of 712 assigned) | Some suggested data links were wrong (datasets only for one canton) and had to be checked in the browser |
+| 12.11.2026 | Translation of notebooks, columns and files to English | Fast and consistent | SQLite file could not be written in the shared folder ("disk I/O error"); a `git rm` of the old files was missing |
+| 15.12.2026 | Notebook 03 (STATPOP, ESTV, HESTA, mergers) | Merger harmonization and PxWeb queries worked | The ESTV Excel reader failed on the real file (header not recognized); we uploaded the file and the reader was rewritten |
+| 15.12.2026 | Notebook 04 (EDA, tests) | Correct choice of robust tests (Welch, Kruskal-Wallis) | Levene with median gave a misleading result; the chi-square test by language region violated the minimum expected frequency and had to be adapted (Romansh excluded) |
+| 15.12.2026 | Notebook 05 (models, k-means) | Count models, evaluation and effect plots | The negative binomial model did not converge with default settings (absurd values); fixed with start values from the Poisson model |
+| 15.12.2026 | Notebook 06 (PostgreSQL) | Working solution without Docker (`pgserver`) | The first suggestion (Docker) was not possible on our laptops; `pgserver` only runs with Python 3.12, so a second environment was needed |
+| 15.12.2026 | Git workflow | Commands for branches, commits and conflict resolution | Merge conflict in the checklist and a locked database file during a branch switch; the AI could not see our local state, so we had to send the outputs |
+
+## Advantages
+
+- **Time:** drafts of code, queries and texts were available within minutes, so we had more time for checking and interpretation.
+- **Methods:** the AI suggested methods beyond the lectures (count models with offset, overdispersion test, merger harmonization) and explained them, which helped us understand them.
+- **Language:** help with English wording and consistent terms in code and documentation.
+
+## Disadvantages and limits
+
+- **Checking takes time:** every output had to be run and compared with the sources. Answers often sounded correct but contained errors (wrong links, wrong file structure, non-converging models).
+- **No view of our environment:** the AI could not see our computer, data files or error messages unless we sent them. Problems with Python versions, kernels, OneDrive and Git could only be solved step by step.
+- **Risk of over-reliance:** it is tempting to take over code without understanding it. We therefore went through every notebook and can explain each step ourselves.
+
+## Conclusion on AI
+
+AI made the project faster and allowed methods we would not have tried alone. It did not replace our own work: data checks, testing, decisions on methods and the interpretation were done by us.
 
 # Appendix
 
