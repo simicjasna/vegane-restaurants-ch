@@ -685,3 +685,10 @@ The title animation at the top of this README is generated from our data: each g
 | BFS STAT-TAB, STATPOP (`px-x-0102010000_101`) | Population aged 20 to 29 | https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101 |
 | ESTV, direct federal tax, natural persons, municipalities | Taxable income (tax year 2022) | https://www.estv.admin.ch/de/statistiken-natuerliche-personen-gemeinden-1983-bis-heute |
 | BFS STAT-TAB, HESTA (`px-x-1003020000_201`) | Hotel overnight stays | https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-1003020000_201 |
+| Overpass API | Query interface for OpenStreetMap | https://wiki.openstreetmap.org/wiki/Overpass_API |
+| statsmodels | OLS, Poisson, negative binomial and logistic regression, ANOVA | https://www.statsmodels.org |
+| scikit-learn | Train/test split, cross-validation, k-means, silhouette score | https://scikit-learn.org |
+| SciPy | Spearman correlation, chi-square, Kruskal-Wallis and Fisher tests | https://scipy.org |
+| GeoPandas | Spatial join and maps | https://geopandas.org |
+| PostgreSQL and pgserver | PostgreSQL 16 database without installation | https://www.postgresql.org, https://github.com/orm011/pgserver |
+| Claude (Anthropic) | AI support, see chapter [Use of AI](#use-of-ai) | https://claude.ai |
