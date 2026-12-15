@@ -96,7 +96,7 @@ We work as a team of three following an iterative process model that covers the 
 
 ## Scrum Planning
 
-Each iteration of the process model is a **sprint of two weeks** in the sense of Scrum. The work is kept in a product backlog; each item is estimated in **story points** (Fibonacci scale 1, 2, 3, 5, 8, 13) and linked to the grading criterion it serves. Sprint planning corresponds to steps 1 to 3, the sprint review to steps 5 to 7 and the retrospective to step 8.
+Each iteration of the process model is a **sprint of two weeks** in the sense of Scrum. The work is kept in a product backlog; each item is estimated in **story points** (Fibonacci scale 1, 2, 3, 5, 8, 13) and linked to the grading criterion it serves. Sprint planning corresponds to steps 1 to 3, the sprint review to steps 5 to 7 and the retrospective to step 8. All three of us work as developers; there is no separate Product Owner or Scrum Master, and priorities are set together in sprint planning.
 
 The complete plan with backlog, sprint overview and burndown chart is in the Excel file [`project_plan_scrum.xlsx`](docs/project_plan_scrum.xlsx).
 
@@ -105,9 +105,11 @@ The complete plan with backlog, sprint overview and burndown chart is in the Exc
 | S0 | 20.10.-02.11.2026 | Project idea, research question, repository and README structure | 5 | done |
 | S1 | 03.11.-16.11.2026 | Restaurants via Overpass API, municipalities, spatial join, SQLite | 15 | done |
 | S2 | 17.11.-01.12.2026 | Concept presentation (01.12.2026) | 8 | done |
-| S3 | 02.12.-15.12.2026 | Features (BFS, ESTV), EDA and tests, models, k-means, PostgreSQL | 46 | done |
-| S4 | 16.12.-29.12.2026 | README results and AI chapter, final presentation with appendix of evidence | 19 | in progress |
+| S3 | 02.12.-15.12.2026 | Features (BFS, ESTV), EDA and tests, models, k-means, PostgreSQL, README results and AI chapter | 51 | done |
+| S4 | 16.12.-29.12.2026 | Final presentation with appendix of evidence, speaking script, rehearsal | 14 | open |
 | S5 | 30.12.2026-10.01.2027 | Video recording, materials ZIP, submission on Moodle | 8 | open |
+
+**Retrospective S3.** Most of the work of sprint S3 was implemented and committed on 15.12.2026, as the commit history shows. For S4 and S5 we commit smaller steps more often and from all three accounts.
 
 ## Git Structure
 
@@ -638,7 +640,7 @@ The title animation at the top of this README is generated from our data: each g
 
 | File | Content |
 | :----- | :----- |
-| [project_plan_scrum.xlsx](docs/project_plan_scrum.xlsx) | Scrum roles, sprint overview, product backlog with story points and grading criteria, burndown chart |
+| [project_plan_scrum.xlsx](docs/project_plan_scrum.xlsx) | Team, sprint overview, product backlog with story points and grading criteria, burndown chart |
 
 ## References
 
