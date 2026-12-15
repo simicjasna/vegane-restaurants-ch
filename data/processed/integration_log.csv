@@ -12,3 +12,29 @@ step,description,n_records
 4,Municipalities without a restaurant,1952
 4,Total restaurants in the municipality table (check),712
 5,Restaurants with municipality in SQLite (check via SQL),712
+6,Municipalities in the base table (status 2026),2110
+7,Correspondence table: old BFS numbers with a 2026 number,2324
+7,of which changed by a merger since 2015,259
+8,Spatial divisions: 2026 municipalities with typology and language region,2110
+8,Spatial divisions: 2026 municipalities without typology,0
+9,STATPOP age: municipalities in the source,2115
+9,STATPOP age: of which mapped to a new 2026 number (merger),7
+9,STATPOP age: numbers not found in the 2026 set (dropped),0
+9,STATPOP age: 2026 municipalities with data,2110
+9,STATPOP age: 2026 municipalities without data,0
+10,ESTV income: municipalities in the source,2148
+10,ESTV income: of which mapped to a new 2026 number (merger),50
+10,ESTV income: numbers not found in the 2026 set (dropped),0
+10,ESTV income: 2026 municipalities with data,2110
+10,ESTV income: 2026 municipalities without data,0
+11,HESTA overnight stays: municipalities in the source,186
+11,HESTA overnight stays: of which mapped to a new 2026 number (merger),1
+11,HESTA overnight stays: numbers not found in the 2026 set (dropped),0
+11,HESTA overnight stays: 2026 municipalities with data,185
+11,HESTA overnight stays: 2026 municipalities without data,1925
+12,"Municipalities in the feature table (check, must be 2110)",2110
+12,Missing values in urban_rural,0
+12,Missing values in language_region,0
+12,Missing values in share_20_29,0
+12,Missing values in income_per_taxpayer,0
+12,Municipalities with published hotel overnight stays,185
