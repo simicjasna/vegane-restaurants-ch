@@ -553,7 +553,7 @@ All code, data and documentation are in the public repository **https://github.c
 
 ## Discussion
 
-**Answer to the research question.** The density of vegan restaurants is mainly explained by **tourism** and the **share of young adults**; both effects are robust. The **urban character** also matters, but mainly in the form of the large cities. Income has no effect once these characteristics are held constant. This matches our expectation from the concept presentation ("urbanity, age structure and tourism explain most differences; income matters less").
+**Answer to the research question.** The density of vegan restaurants is mainly explained by **tourism** and the **share of young adults**; both effects are robust. The **urban character** also matters, but mainly in the form of the large cities. For income we find no significant effect once these characteristics are held constant (wide confidence interval). This matches our expectation from the concept presentation ("urbanity, age structure and tourism explain most differences; income matters less").
 
 **What surprised us.**
 - In the simple group comparison, *rural* municipalities had the highest mean density. The model shows that this comes from a few small tourist resorts (e.g. Zermatt, Grindelwald, Flims). With tourism held constant, urban municipalities have a 59 % higher density than rural ones.
@@ -571,7 +571,7 @@ All code, data and documentation are in the public repository **https://github.c
 
 # Conclusions
 
-**Answer to the research question.** Two characteristics of a municipality robustly explain where vegan restaurants are: **tourism** (strongest effect) and the **share of young adults**. In addition, the **large cities** have a higher density than rural municipalities with the same characteristics. Income does not play a role. H1 and H4 are supported, H3 partly (large cities), H2 is not supported. Purely vegan restaurants exist only in urban municipalities.
+**Answer to the research question.** Two characteristics of a municipality robustly explain where vegan restaurants are: **tourism** (strongest effect) and the **share of young adults**. In addition, the **large cities** have a higher density than rural municipalities with the same characteristics. For income we find no significant effect. H1 and H4 are supported, H3 partly (large cities), H2 is not supported. Purely vegan restaurants exist only in urban municipalities.
 
 **For the target groups from the introduction:**
 - **Founders** find the densest demand in cities with many young adults and in tourist resorts. Wealthy suburban municipalities are not a promising location on their own.
