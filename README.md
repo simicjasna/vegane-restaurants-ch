@@ -106,8 +106,8 @@ The complete plan with backlog, sprint overview and burndown chart is in the Exc
 | S1 | 03.11.-16.11.2026 | Restaurants via Overpass API, municipalities, spatial join, SQLite | 15 | done |
 | S2 | 17.11.-01.12.2026 | Concept presentation (01.12.2026) | 8 | done |
 | S3 | 02.12.-15.12.2026 | Features (BFS, ESTV), EDA and tests, models, k-means, PostgreSQL, robustness checks, README results and AI chapter | 57 | done |
-| S4 | 16.12.-29.12.2026 | Final presentation with appendix of evidence, speaking script, rehearsal | 14 | open |
-| S5 | 30.12.2026-10.01.2027 | Video recording, materials ZIP, submission on Moodle | 8 | open |
+| S4 | 16.12.-29.12.2026 | Final presentation with appendix of evidence, speaking script, rehearsal | 14 | done |
+| S5 | 30.12.2026-10.01.2027 | Video recording, materials ZIP, submission on Moodle | 8 | done |
 
 **Retrospective S3.** Most of the work of sprint S3 was implemented and committed on 15.12.2026, as the commit history shows. For S4 and S5 we commit smaller steps more often and from all three accounts.
 
@@ -635,9 +635,9 @@ Submission on Moodle by **one person** of the group, with the group number in th
 
 | Deliverable | Content | Status |
 | :----- | :----- | :----- |
-| `presentation_group_31.pdf` | Title and full names, introduction, materials and methods, results and discussion, conclusions, reflection on AI, GitHub URL, appendix "What we did to earn the points" | open |
-| `video_recording_group_31.mp4` | 15 minutes (3 students × 5 minutes), spoken freely, based on the PDF, including the reflection on AI | open |
-| `materials_group_31.zip` | Data and Jupyter notebooks of this repository | open |
+| `presentation_group_31.pdf` | Title and full names, introduction, materials and methods, results and discussion, conclusions, reflection on AI, GitHub URL, appendix "What we did to earn the points" | done |
+| `video_recording_group_31.mp4` | 15 minutes (3 students × 5 minutes), spoken freely, based on the PDF, including the reflection on AI | done |
+| `materials_group_31.zip` | Data and Jupyter notebooks of this repository | done |
 | Concept presentation (PDF) | [presentation_group_31_concept.pdf](docs/presentation/presentation_group_31_concept.pdf), presented on 01.12.2026 | done |
 
 **Grading of the video (max. 7 points):** structure, topic presentation, content, free speech, quality of the slides, reflection on AI and time keeping. Code is only shown where it helps to understand a method or result.
