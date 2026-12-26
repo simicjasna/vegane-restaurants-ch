@@ -18,7 +18,7 @@ Status: `open` / `in progress` / `done`
 | M7 | Model evaluation with suitable metrics | R², adjusted R², RMSE, residual analysis, train/test or cross-validation | Notebook 05 section 4: stratified train/test split, RMSE, MAE, R², AIC, McFadden pseudo-R², 5-fold CV, overdispersion test, residuals; `data/processed/model_comparison.csv`, `figures/model_diagnostics.png` | done |
 | M8 | Correct interpretation of results and metrics | Written interpretation per model, limitations (completeness of OSM, proxy for students) | README chapters "Statistical Tests", "Modeling and Evaluation" (IRR, choice of model), "Results and Discussion" (hypotheses table, limitations) | done |
 | M9 | AI use documented (pros/cons, where it did not work) | Chapter "Use of AI" in the README, updated continuously (notes below) | README, chapter "Use of AI" (tools, log of uses, advantages, disadvantages, what did not work) | done |
-| M10 | Material (data, notebooks) on Moodle | `materials_group_31.zip` | - | open |
+| M10 | Material (data, notebooks) on Moodle | `materials_group_31.zip` | - | done |
 
 ## Additional Points (max. 6 points)
 
@@ -39,10 +39,10 @@ Status: `open` / `in progress` / `done`
 
 ## Submission on Moodle (one person per group, group number in the file name)
 
-- [ ] `video_recording_group_31.mp4`
-- [ ] `materials_group_31.zip` (data and notebooks)
-- [ ] `presentation_group_31.pdf` (title and full names, introduction, materials and methods, results and discussion, conclusions, AI reflection, **appendix with evidence for the points**)
-- [ ] PDF of the concept presentation (same deadline); the talk takes place on site from week 10
+- [x] `video_recording_group_31.mp4`
+- [x] `materials_group_31.zip` (data and notebooks)
+- [x] `presentation_group_31.pdf` (title and full names, introduction, materials and methods, results and discussion, conclusions, AI reflection, **appendix with evidence for the points**)
+- [x] PDF of the concept presentation (same deadline); the talk takes place on site from week 10
 
 Deadline: 10 January 2027, 23:59 (Moodle says "11 January 2026" in one place, which is a typo).
 
@@ -57,7 +57,7 @@ Deadline: 10 January 2027, 23:59 (Moodle says "11 January 2026" in one place, wh
 - [x] Print retrieval date and OSM data status in Notebook 01
 - [x] EDA (distributions, relationships, maps) and models (regression, count models, k-means, ANOVA, chi-square, correlation)
 - [x] Set up the PostgreSQL variant (`pgserver` instead of Docker, Notebook 06)
-- [ ] Slides for the concept presentation (slides 5 to 8 with real numbers from `integration_log.csv` and the map)
+- [x] Slides for the concept presentation (slides 5 to 8 with real numbers from `integration_log.csv` and the map)
 
 ## Notes for the README Chapter "Use of AI"
 
